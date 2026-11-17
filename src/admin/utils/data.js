@@ -156,6 +156,13 @@
 
 		// Changelogs — each list item starts with <strong>Type:</strong> for badges
 		changelogs: [
+			{
+				version: "2.0.2",
+				type: "update",
+				list: [
+					"<strong>Update</strong>: Added Black Friday & Cyber Monday (BFCM) promotional banner.",
+				],
+			},
 				{
 				version: "2.0.",
 				type: "update",

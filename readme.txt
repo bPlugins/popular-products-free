@@ -3,8 +3,8 @@ Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, woocommerce, popular products, best-selling products, Gutenberg block
 Requires at least: 6.5+
-Tested up to: 7.0
-Stable tag: 2.0.1
+Tested up to: 7.1
+Stable tag: 2.0.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -124,6 +124,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.0.2 =
+* Added Black Friday & Cyber Monday (BFCM) promotional banner.
 
 = 2.0.1 - 08 July, 2026 =
 * Added a modern and intuitive dashboard layout.

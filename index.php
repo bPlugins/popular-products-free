@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Popular Products Block
  * Description: Display WooCommerce Popular Products
- * Version: 2.0.1
+ * Version: 2.0.2
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -16,7 +16,7 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'WPP_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && ( 'localhost' === $_SERVER['HTTP_HOST'] || 'plugins.local' === $_SERVER['HTTP_HOST'] ) ? time() : '2.0.1' );
+define( 'WPP_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && ( 'localhost' === $_SERVER['HTTP_HOST'] || 'plugins.local' === $_SERVER['HTTP_HOST'] ) ? time() : '2.0.2' );
 define( 'WPP_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'WPP_DIR_PATH', plugin_dir_path( __FILE__ ) );
  if ( function_exists( 'ppb_fs' ) ) {
@@ -75,6 +75,7 @@ define( 'WPP_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 	require_once WPP_DIR_PATH . 'build/render.php';
    require_once WPP_DIR_PATH . 'inc/adminMenu.php';
+    require_once WPP_DIR_PATH . 'inc/class-wpp-promo-banner.php';
 
 
 	
@@ -139,6 +140,28 @@ define( 'WPP_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 }
 new WPPPlugin();
+
+    function wppPluginActionLinks( $links, $file ) {
+        if ( plugin_basename( __FILE__ ) === $file ) {
+            $goProLink = 'https://checkout.freemius.com/plugin/23435/plan/39275/';
+
+            $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
+                ? __( 'Upgrade to Pro', 'popular-products' )
+                : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'popular-products' );
+
+            $links['help-and-demos'] = sprintf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                esc_url( $goProLink ),
+                'color:#d63638;font-weight:bold;',
+                $linkText
+            );
+        }
+
+        return $links;
+    }
+
+    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'wppPluginActionLinks', 10, 2 );
+
     }
 
 
