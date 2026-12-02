@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Popular Products Block
  * Description: Display WooCommerce Popular Products
- * Version: 2.0.2
+ * Version: 2.0.3
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -16,7 +16,7 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'WPP_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && ( 'localhost' === $_SERVER['HTTP_HOST'] || 'plugins.local' === $_SERVER['HTTP_HOST'] ) ? time() : '2.0.2' );
+define( 'WPP_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && ( 'localhost' === $_SERVER['HTTP_HOST'] || 'plugins.local' === $_SERVER['HTTP_HOST'] ) ? time() : '2.0.3' );
 define( 'WPP_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'WPP_DIR_PATH', plugin_dir_path( __FILE__ ) );
  if ( function_exists( 'ppb_fs' ) ) {
@@ -75,6 +75,7 @@ define( 'WPP_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 	require_once WPP_DIR_PATH . 'build/render.php';
    require_once WPP_DIR_PATH . 'inc/adminMenu.php';
+    require_once WPP_DIR_PATH . 'includes/admin/Deal.php';
     require_once WPP_DIR_PATH . 'inc/class-wpp-promo-banner.php';
 
 
@@ -143,18 +144,27 @@ new WPPPlugin();
 
     function wppPluginActionLinks( $links, $file ) {
         if ( plugin_basename( __FILE__ ) === $file ) {
-            $goProLink = 'https://checkout.freemius.com/plugin/23435/plan/39275/';
+            if ( \WPP\Inc\Deal::isActive() ) {
+                $links['bfcm-deal'] = sprintf(
+                    '<a href="%s" style="%s">%s</a>',
+                    esc_url( \WPP\Inc\Deal::url() ),
+                    'color: #dc2626; font-weight: 700;',
+                    sprintf(
+                        /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                        __( 'Get Pro Now and Save %s in this BFCM!', 'popular-products' ),
+                        \WPP\Inc\Deal::offText()
+                    )
+                );
+            } else {
+                $goProLink = 'https://checkout.freemius.com/plugin/23435/plan/39275/';
 
-            $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
-                ? __( 'Upgrade to Pro', 'popular-products' )
-                : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'popular-products' );
-
-            $links['help-and-demos'] = sprintf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
-                esc_url( $goProLink ),
-                'color:#d63638;font-weight:bold;',
-                $linkText
-            );
+                $links['help-and-demos'] = sprintf(
+                    '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                    esc_url( $goProLink ),
+                    'color:#d63638;font-weight:bold;',
+                    __( 'Upgrade to Pro', 'popular-products' )
+                );
+            }
         }
 
         return $links;

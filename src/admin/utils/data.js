@@ -1,4 +1,4 @@
-
+import { __, sprintf } from '@wordpress/i18n';
 
 	const slug = 'popular-products-block';
 
@@ -157,6 +157,13 @@
 		// Changelogs — each list item starts with <strong>Type:</strong> for badges
 		changelogs: [
 			{
+				version: "2.0.3 - 02 December, 2026",
+				type: "new",
+				list: [
+					"<strong>New:</strong> Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.",
+				],
+			},
+			{
 				version: "2.0.2",
 				type: "update",
 				list: [
@@ -237,3 +244,52 @@
 		selected: 3, // choose from licenses item
 	},
 	};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (WPP\Inc\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Popular Products Block',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'popular-products'),
+			licenses: [1, 3, null],
+			featured: 'unlimited',
+			cycles: ['lifetime'],
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock ready-made templates, price & discount controls and full product card styling.', 'popular-products')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __('2+ Ready-Made Templates', 'popular-products'), description: __('Polished product layouts, ready in one click', 'popular-products') },
+					{ title: __('Advanced Element Visibility', 'popular-products'), description: __('Show or hide any part of the product card', 'popular-products') },
+					{ title: __('Price & Discount Controls', 'popular-products'), description: __('Style prices and sale tags your way', 'popular-products') },
+					{ title: __('Color & Typography Settings', 'popular-products'), description: __('Custom colors and fonts for every element', 'popular-products') },
+					{ title: __('Product Card Styling', 'popular-products'), description: __('Background, padding and shadow for each card', 'popular-products') },
+					{ title: __('Image Size & Fit Control', 'popular-products'), description: __('Set image width, height and object-fit', 'popular-products') }
+				]
+			},
+			pricingUrl: `https://checkout.freemius.com/plugin/23435/plan/39275/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'popular-products'),
+				endDate
+			)
+		}
+	};
+};
