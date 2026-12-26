@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { __ } from "@wordpress/i18n";
+import { useBlockProps } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
 import { Disabled, Spinner } from "@wordpress/components";
 import apiFetch from "@wordpress/api-fetch";
 
-// import { tabController } from '../../../../../../Components/utils/functions';
 import { tabController } from "../../../../bpl-tools/utils/functions";
 
 import Settings from "./Settings/Settings";
@@ -84,7 +84,7 @@ const PostServerSideRender = ({
           err?.message ||
           __(
             "Error loading block preview. Please check console/server logs.",
-            "popular-products",
+            "popular-products-block",
           );
 
         setErrorMsg(msg);
@@ -101,7 +101,7 @@ const PostServerSideRender = ({
     <Placeholder showLoader={isLoading}>
       {errorMsg ? (
         <div className="wppError">
-          <strong>{__("Error:", "popular-products")}</strong> {errorMsg}
+          <strong>{__("Error:", "popular-products-block")}</strong> {errorMsg}
         </div>
       ) : (
         <div dangerouslySetInnerHTML={{ __html: rendered }} />
@@ -142,23 +142,26 @@ const Edit = (props) => {
         allCategories={allCategories}
        
       />
-      {CPTType === "wppb" && <ClipBoard shortCode={shortcode} />}
+      <div {...useBlockProps()}>
+        {CPTType === "wppb" && <ClipBoard shortCode={shortcode} />}
 
-      <Disabled>
-        <PostServerSideRender
-          block={name}
-          attributes={attributes}
-          LoadingResponsePlaceholder={Loading}
-        />
-      </Disabled>
+        <Disabled>
+          <PostServerSideRender
+            block={name}
+            attributes={attributes}
+            LoadingResponsePlaceholder={Loading}
+          />
+        </Disabled>
+      </div>
     </>
   );
 };
 
 export default withSelect((select) => {
+  // Not there in the widget editor
   const editor = select("core/editor");
-  const CPTType = editor.getCurrentPostType?.();
-  const currentPostId = editor.getCurrentPostId?.();
+  const CPTType = editor?.getCurrentPostType?.();
+  const currentPostId = editor?.getCurrentPostId?.();
   return {
     allCategories: select("core").getEntityRecords("taxonomy", "product_cat", {
       per_page: -1,
@@ -172,7 +175,7 @@ const Loading = ({ children, showLoader }) => (
   <div className={`wppLoader ${showLoader ? "showLoader" : ""}`}>
     {showLoader && (
       <h3 className="wppLoading">
-        <Spinner /> {__("Loading...", "popular-products")}
+        <Spinner /> {__("Loading...", "popular-products-block")}
       </h3>
     )}
 

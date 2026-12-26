@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Popular products card with a hot best-seller flame badge, star rating and add-to-cart button">
+  <title>Popular Products Block — variant A</title>
+  <defs>
+    <style>
+      :root { --ppb: 3.6s; }
+      .ppba-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: ppba-flick var(--ppb) ease-in-out infinite; }
+      .ppba-ring  { transform-box: fill-box; transform-origin: 50% 50%; animation: ppba-pulse var(--ppb) ease-out infinite; }
+      .ppba-cart  { transform-box: fill-box; transform-origin: 50% 50%; animation: ppba-breathe var(--ppb) ease-in-out infinite; }
+      .ppba-shine { animation: ppba-sweep var(--ppb) ease-in-out infinite; }
+      .ppba-star  { transform-box: fill-box; transform-origin: 50% 50%; }
+      .ppba-s1 { animation: ppba-tw var(--ppb) ease-in-out infinite; }
+      .ppba-s2 { animation: ppba-tw2 var(--ppb) ease-in-out infinite; }
+      @keyframes ppba-flick {
+        0%,100% { transform: scaleY(1) scaleX(1) rotate(0deg); }
+        25%     { transform: scaleY(1.12) scaleX(.94) rotate(-3deg); }
+        50%     { transform: scaleY(.95) scaleX(1.05) rotate(2deg); }
+        75%     { transform: scaleY(1.08) scaleX(.97) rotate(-1deg); }
+      }
+      @keyframes ppba-pulse {
+        0%   { transform: scale(.7); opacity: .85; }
+        70%  { transform: scale(1.7); opacity: 0; }
+        100% { transform: scale(1.7); opacity: 0; }
+      }
+      @keyframes ppba-breathe {
+        0%,100% { transform: scale(1); }
+        45%     { transform: scale(1.06); }
+      }
+      @keyframes ppba-sweep {
+        0%,18%  { transform: translateX(-70px); opacity: 0; }
+        34%     { opacity: .55; }
+        55%,100%{ transform: translateX(120px); opacity: 0; }
+      }
+      @keyframes ppba-tw {
+        0%,100% { transform: scale(1); opacity: 1; }
+        40%     { transform: scale(1.28); opacity: 1; }
+      }
+      @keyframes ppba-tw2 {
+        0%,100% { transform: scale(1); opacity: 1; }
+        60%     { transform: scale(1.28); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ppba-flame, .ppba-ring, .ppba-cart, .ppba-shine, .ppba-s1, .ppba-s2 { animation: none !important; }
+        .ppba-ring { opacity: 0; }
+        .ppba-shine { opacity: 0; }
+      }
+      .ppba-clip { clip-path: url(#ppba-tileclip); }
+    </style>
+    <linearGradient id="ppba-tile" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(0)">
+      <stop offset="0" stop-color="#146ef5"/>
+      <stop offset="1" stop-color="#6155f5"/>
+    </linearGradient>
+    <linearGradient id="ppba-brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f7bff"/>
+      <stop offset="1" stop-color="#6155f5"/>
+    </linearGradient>
+    <linearGradient id="ppba-fl" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff3d6e"/>
+      <stop offset=".55" stop-color="#ff7a2f"/>
+      <stop offset="1" stop-color="#ffcf4a"/>
+    </linearGradient>
+    <radialGradient id="ppba-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ppba-tileclip"><rect x="0" y="0" width="256" height="256" rx="56"/></clipPath>
+    <clipPath id="ppba-cardclip"><rect x="56" y="46" width="144" height="164" rx="20"/></clipPath>
+  </defs>
+
+  <!-- tile -->
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#ppba-tile)"/>
+  <g class="ppba-clip">
+    <circle cx="60" cy="52" r="120" fill="#ffffff" opacity=".08"/>
+    <circle cx="128" cy="140" r="92" fill="url(#ppba-glow)" opacity=".5"/>
+  </g>
+
+  <!-- product card -->
+  <rect x="58" y="52" width="144" height="164" rx="20" fill="#0b1020" opacity=".18"/>
+  <rect x="56" y="46" width="144" height="164" rx="20" fill="#ffffff"/>
+
+  <!-- thumbnail with shopping-bag product glyph -->
+  <rect x="70" y="60" width="116" height="76" rx="12" fill="#eef1fb"/>
+  <g transform="translate(128 100)">
+    <path d="M-15 -4 h30 l3 26 a4 4 0 0 1 -4 4 h-28 a4 4 0 0 1 -4 -4 Z" fill="url(#ppba-brand)"/>
+    <path d="M-9 -4 a9 9 0 0 1 18 0" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="-9" cy="-3" r="2.2" fill="#ffffff"/>
+    <circle cx="9" cy="-3" r="2.2" fill="#ffffff"/>
+  </g>
+  <!-- card shine sweep -->
+  <g clip-path="url(#ppba-cardclip)">
+    <rect class="ppba-shine" x="60" y="46" width="26" height="164" fill="#ffffff" opacity="0" transform="skewX(-18)"/>
+  </g>
+
+  <!-- star rating row -->
+  <g fill="#ffcf4a">
+    <g class="ppba-star ppba-s1"><path transform="translate(78 152)" d="M0 -7 L2.1 -2.1 L7.5 -1.6 L3.5 2 L4.6 7.3 L0 4.4 L-4.6 7.3 L-3.5 2 L-7.5 -1.6 L-2.1 -2.1 Z"/></g>
+    <g class="ppba-star ppba-s2"><path transform="translate(98 152)" d="M0 -7 L2.1 -2.1 L7.5 -1.6 L3.5 2 L4.6 7.3 L0 4.4 L-4.6 7.3 L-3.5 2 L-7.5 -1.6 L-2.1 -2.1 Z"/></g>
+    <g class="ppba-star ppba-s1"><path transform="translate(118 152)" d="M0 -7 L2.1 -2.1 L7.5 -1.6 L3.5 2 L4.6 7.3 L0 4.4 L-4.6 7.3 L-3.5 2 L-7.5 -1.6 L-2.1 -2.1 Z"/></g>
+    <g class="ppba-star ppba-s2"><path transform="translate(138 152)" d="M0 -7 L2.1 -2.1 L7.5 -1.6 L3.5 2 L4.6 7.3 L0 4.4 L-4.6 7.3 L-3.5 2 L-7.5 -1.6 L-2.1 -2.1 Z"/></g>
+    <path transform="translate(158 152)" d="M0 -7 L2.1 -2.1 L7.5 -1.6 L3.5 2 L4.6 7.3 L0 4.4 L-4.6 7.3 L-3.5 2 L-7.5 -1.6 L-2.1 -2.1 Z" opacity=".38"/>
+  </g>
+
+  <!-- price + add to cart -->
+  <text x="70" y="190" font-family="-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="800" fill="#1c2136">$49</text>
+  <g class="ppba-cart">
+    <rect x="130" y="170" width="56" height="26" rx="13" fill="url(#ppba-brand)"/>
+    <g transform="translate(150 183)" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-9 -6 h3 l2.4 11 h9 l2.2 -8 h-13"/>
+      <circle cx="-2.5" cy="8.5" r="1.8" fill="#ffffff" stroke="none"/>
+      <circle cx="7" cy="8.5" r="1.8" fill="#ffffff" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- popular flame badge (top-right) -->
+  <g transform="translate(190 56)">
+    <circle class="ppba-ring" cx="0" cy="0" r="20" fill="none" stroke="#ff5a4d" stroke-width="3"/>
+    <circle cx="0" cy="0" r="20" fill="#ffffff"/>
+    <g transform="translate(0 1) scale(.8)">
+      <g class="ppba-flame">
+        <path d="M0 -18 C6 -10 12 -6 12 3 C12 11 6 16 0 16 C-6 16 -12 11 -12 3 C-12 -3 -7 -6 -4 -11 C-2 -6 1 -5 2 -7 C3 -10 0 -14 0 -18 Z" fill="url(#ppba-fl)"/>
+        <path d="M0 -3 C3 1 5 3 5 7 C5 11 3 13 0 13 C-3 13 -5 11 -5 7 C-5 4 -2 3 -1 -1 C0 1 0 -1 0 -3 Z" fill="#ffe08a"/>
+      </g>
+    </g>
+  </g>
+</svg>

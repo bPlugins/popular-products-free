@@ -1,19 +1,21 @@
-=== Popular Products Block for WooCommerce – Show Most Viewed or Sold Products ===
+=== Popular Products Block for WooCommerce – Show Best-Selling Products ===
 Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, woocommerce, popular products, best-selling products, Gutenberg block
-Requires at least: 6.5+
-Tested up to: 7.1
+Requires at least: 6.5
+Tested up to: 7.2
 Stable tag: 2.0.3
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Display WooCommerce Popular Products in your website post or pages.
+Show your best-selling WooCommerce products in posts and pages, or anywhere with a shortcode.
 
 == Description ==
 
-Popular Products Block for WooCommerce is a block plugin by which you can showcase the most popular WooCommerce product in block Widgets, or anywhere in the block editor area.
+Popular Products Block for WooCommerce is a block plugin that shows your best-selling WooCommerce products, sorted by total sales, in the block editor or anywhere with a shortcode.
+
+WooCommerce is required.
 
 
 **[Demos](https://bblockswp.com/demo/woocommerce-popular-products/)**
@@ -21,29 +23,26 @@ Popular Products Block for WooCommerce is a block plugin by which you can showca
 
 
 = Key Features – Free Version =
-- **Universal Shortcodes**: Compatible with all page builders.
-- **Query**: Display the product as your query. You can show products by the stock filter, category filter etc.
-- **Layout**: Set different columns in different devices for responsiveness. Also, custom column and row gap.
-- **Element Show/Hide**: Show or hide product elements, such as product image, title, rating, price, and add to cart button.
+- **Shortcode**: Build a product grid under Popular Products > Add New and show it anywhere, in page builders too, with `[wppb id="123"]`.
+- **Query**: Choose how many products to show, and filter them by stock status and category.
+- **Layout**: Set the columns for desktop, tablet and mobile, and the column and row gaps.
+- **Element Show/Hide**: Show or hide the product image, title, rating, price and add to cart button.
+- **Product Card Styling**: Background, border and shadow.
+- **Colors & Typography**: Typography and colors for the title, price and add to cart button, and colors for the rating and the sale tag.
 
-= Key Features – Pro Version =
-- **Free + Pro Features**: The Pro version includes everything that’s available in the free version.
-- **Universal Shortcodes**: Compatible with all page builders.
-- **Templates**: Includes 2+ ready-to-use templates.
-- **Element Visibility Control**: Show or hide any product element as needed.
-- **Price & Discount Control**: Manage product prices and discount tags easily.
-- **Color & Typography Settings**: Customize colors and typography for all elements.
-- **Product Card Styling**: Control background, padding, and shadow options.
-- **Image Customization**: Adjust image width, height, and object-fit settings.
-- **Section Styling**: Customize section padding, margin, and background.
-- **Review Count Display**: Show review counts with styling options.
-- **Average Rating Display**: Control rating colors and typography.
-- **Responsive Design**: Fully responsive and mobile-friendly layout.
-- **Beginner-Friendly**: Easy to use and simple to customize.
+= Pro Version =
+[Popular Products Block Pro](https://checkout.freemius.com/product/23435/plan/39275/) has everything in the free version, plus:
+
+- **Templates**: 2+ ready-made templates.
+- **Price & Discount Control**: More control over prices and discount tags.
+- **Image Customization**: Image width, height and object-fit.
+- **Section Styling**: Section padding, margin and background.
+- **Review Count**: Show the review count, with its own style.
+- **More Typography**: Typography for the rating, category and sale tag.
 
 = How to use =
-- First, install the WooCommerce Popular Products plugin
-- Add the WooCommerce Popular Products block from the block category called "Widgets" in the Gutenberg editor.
+- First, install the Popular Products Block plugin
+- Add the Popular Products for WooCommerce block from the block category called "Widgets" in the Gutenberg editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
@@ -78,25 +77,25 @@ Popular Products Block for WooCommerce is a block plugin by which you can showca
 
 = From Gutenberg Editor: =
 1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **WooCommerce Popular Products**
-3. Click on the **WooCommerce Popular Products** to add the block
+2. Search for **Popular Products**
+3. Click on **Popular Products for WooCommerce** to add the block
 
 = Download & Upload: =
-1. Download the **WooCommerce Popular Products** plugin (*.zip file*)
+1. Download the **Popular Products Block** plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
 3. Click on **Upload Plugin** and choose the **`popular-products-block.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 = Manually: =
-1. Download and upload the **WooCommerce Popular Products** plugin to the **`/wp-content/plugins/`** directory
+1. Download and upload the **Popular Products Block** plugin to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
 
 
 == Frequently Asked Questions ==
 
-= Is WooCommerce Popular Products free? =
+= Is Popular Products Block free? =
 
-Yes, WooCommerce Popular Products is a free Gutenberg block plugin.
+Yes, Popular Products Block is a free Gutenberg block plugin.
 
 = Does it work with any WordPress theme? =
 
@@ -110,6 +109,10 @@ Yes, you can change block settings from the Gutenberg block editor's right sideb
 
 You can use unlimited times as you want.
 
+= Does the plugin load Google Fonts? =
+
+Only after an administrator turns on "Load Google Fonts" (Popular Products > Help And Demo > Settings). It is off by default. If your blocks already use a Google font, the plugin asks you once, and shows a standard font until you agree.
+
 = Where can I get support? =
 
 You can post your questions on the [support forum here](https://wordpress.org/support/plugin/popular-products-block/)
@@ -119,8 +122,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 1. Settings
 2. Default
-3. Theme-1
-4. Theme-2
+3. Theme 1 (Pro)
+4. Theme 2 (Pro)
 
 
 == Changelog ==
@@ -142,3 +145,44 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.0.0 =
 * Initial Release.
+
+
+== External services ==
+
+The plugin connects to other services only in the cases described here.
+
+= Google Fonts =
+Used only when an administrator turns on "Load Google Fonts" (off by default). Then, on pages that show a block with a Google font chosen in its Typography, and in the block editor, the browser of the visitor or editor requests that font from fonts.googleapis.com and fonts.gstatic.com. This sends the IP address, browser details and the font name to Google.
+Terms: https://developers.google.com/terms - Privacy: https://policies.google.com/privacy
+
+= Freemius checkout =
+Only when an administrator clicks a buy or upgrade button on the plugin's Pricing or Feature Comparison page, the Freemius checkout (checkout.freemius.com) opens in a new browser tab to buy the Pro version. Nothing is sent before that click.
+Terms: https://freemius.com/terms/ - Privacy: https://freemius.com/privacy/
+
+= bPlugins demo and support pages =
+The demo and support links in the dashboard and the block settings open pages on bblockswp.com, bplugins.com and wordpress.org in a new tab when an administrator or editor clicks them. Nothing is loaded from these sites before a click.
+Terms: https://bplugins.com/terms-of-service/ - Privacy: https://bplugins.com/privacy-policy/
+
+
+== Source code and build ==
+
+The JavaScript and CSS in the `build` folder are compiled from human-readable source code that is not in the plugin zip. It is public:
+
+* Plugin source: https://github.com/bPlugins/popular-products-free (tag v2.0.3)
+* bpl-tools, the component library shared by bPlugins plugins: https://github.com/bPlugins/bpl-tools (tag v3.1.2)
+
+To build:
+
+1. Place the two repositories side by side: `popular-products-block/` and `bpl-tools/` in the same parent folder.
+2. In `bpl-tools/`: `npm install --legacy-peer-deps`
+3. In `popular-products-block/`: `npm ci && npm run build`
+
+The source is in `src/` and the build helpers are in `tools/`.
+
+Bundled third-party code and fonts:
+
+* bpl-tools (bPlugins; not the Freemius SDK), GPL-2.0-or-later
+* Immer, MIT: https://github.com/immerjs/immer
+* React Router, MIT: https://github.com/remix-run/react-router
+* SelectPure, MIT: https://github.com/dudyn5ky1/select-pure
+* Lato and Roboto fonts (dashboard only), SIL Open Font License 1.1 (licence texts in `build/fonts/`)

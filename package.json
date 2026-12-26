@@ -1,9 +1,9 @@
 {
   "name": "popular-products-block",
-  "version": "1.0.0",
-  "description": "Display WooCommerce Recent Products",
+  "version": "2.0.3",
+  "description": "Show your best-selling WooCommerce products.",
   "author": "Wasek Bellah",
-  "license": "ISC",
+  "license": "GPL-3.0-or-later",
   "main": "build/index.js",
   "scripts": {
     "lint": "eslint src",
@@ -12,14 +12,10 @@
     "format": "wp-scripts format",
     "start": "wp-scripts start --webpack-copy-php",
     "build": "wp-scripts build --webpack-copy-php",
-    "i18n-pot": "wp i18n make-pot . languages/recent-products.pot --exclude=\"src\" && cp ./languages/recent-products.pot ./languages/recent-products-en_US.po",
-    "i18n-json": "wp i18n make-json languages/ --no-purge",
-    "i18n-mo": "wp i18n make-mo languages/",
-    "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
-    "plugin-zip": "wp-scripts plugin-zip",
-    "zip": "zip -r recent-products-block.zip build includes languages public vendor index.php plugin.php readme.txt",
-    "bundle": "gulp clean && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip",
-    "fs-deploy": "gulp freemius-deploy"
+    "i18n-pot": "wp i18n make-pot . languages/popular-products-block.pot --domain=popular-products-block --exclude=src,node_modules,tools,.github",
+    "i18n": "npm run i18n-pot",
+    "zip": "zip -r popular-products-block.zip build inc languages index.php uninstall.php readme.txt",
+    "bundle": "npm run lint && npm run build && npm run i18n && npm run zip"
   },
   "devDependencies": {
     "@wordpress/scripts": "^27.9.0",

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { __ } from "@wordpress/i18n";
 import "./ClipBoard.scss";
 
 const ClipBoard = ({ shortCode }) => {
@@ -21,7 +22,7 @@ const ClipBoard = ({ shortCode }) => {
       setCopied(true);
 
       if (tooltip.current) {
-        tooltip.current.innerHTML = "Copied Successfully!";
+        tooltip.current.textContent = __("Copied Successfully!", "popular-products-block");
         tooltip.current.classList.add("copied");
       }
 
@@ -29,7 +30,7 @@ const ClipBoard = ({ shortCode }) => {
         setCopied(false);
 
         if (tooltip.current) {
-          tooltip.current.innerHTML = "Copy To Clipboard";
+          tooltip.current.textContent = __("Copy To Clipboard", "popular-products-block");
           tooltip.current.classList.remove("copied");
         }
       }, 1500);
@@ -41,8 +42,7 @@ const ClipBoard = ({ shortCode }) => {
         .then(() => {
           feedback();
         })
-        .catch((err) => {
-          console.error("Clipboard API failed, trying fallback", err);
+        .catch(() => {
           fallbackCopy();
         });
     } else {
@@ -54,20 +54,21 @@ const ClipBoard = ({ shortCode }) => {
         document.execCommand("copy");
         feedback();
       } catch (err) {
-        console.error("Fallback copy failed", err);
+        // eslint-disable-next-line no-console
+        console.error("Copy failed", err);
       }
     }
   };
 
   return (
-    <div className="pfbFrontShortCode">
-      <div className="pfbFrontShortCodeInner">
-        <div className="pfbFrontShortCodeInputWrapper">
-          <span ref={tooltip} className="tooltip">
-            Copy To Clipboard
+    <div className="ppblockShortCode">
+      <div className="ppblockShortCodeInner">
+        <div className="ppblockShortCodeInputWrapper">
+          <span ref={tooltip} className="ppblockTooltip">
+            {__("Copy To Clipboard", "popular-products-block")}
           </span>
 
-          <div className="pfbFrontShortCodeInput">
+          <div className="ppblockShortCodeInput">
             <input
               ref={inputRef}
               readOnly
@@ -76,7 +77,7 @@ const ClipBoard = ({ shortCode }) => {
             />
           </div>
 
-          <div className="pfbFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <div className="ppblockShortCodeCopyBtn" onClick={handleCopy}>
             {copied ? (
               "✓"
             ) : (
@@ -96,8 +97,8 @@ const ClipBoard = ({ shortCode }) => {
             )}
           </div>
         </div>
-        <div className="pfbFrontShortCodeHeader">
-          <span>Copy the shortcode and use it anywhere.</span>
+        <div className="ppblockShortCodeHeader">
+          <span>{__("Copy the shortcode and use it anywhere.", "popular-products-block")}</span>
         </div>
       </div>
     </div>

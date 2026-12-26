@@ -1,13 +1,32 @@
+import { __ } from '@wordpress/i18n';
+
 import './post.scss';
 
-window.copyBPlAdminShortcode = id => {
-	var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+// ShortCodes list: a click on a shortcode copies it (markup from PPBlock_Shortcode::manage_custom_column).
+document.addEventListener('click', e => {
+	const input = e.target?.closest?.('.ppblockAdminShortcode input');
+
+	if (!input) {
+		return;
+	}
+
+	const tooltip = input.parentElement.querySelector('.ppblockTooltip');
+	const done = () => {
+		tooltip.textContent = __('Copied Successfully!', 'popular-products-block');
+		setTimeout(() => {
+			tooltip.textContent = __('Copy To Clipboard', 'popular-products-block');
+		}, 1500);
+	};
+	const copy = () => {
+		document.execCommand('copy');
+		done();
+	};
+
 	input.select();
-	input.setSelectionRange(0, 30);
-	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'advanced-post-block');
-	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'advanced-post-block');
-	}, 1500);
-}
+
+	if (window.navigator?.clipboard?.writeText && window.isSecureContext) {
+		window.navigator.clipboard.writeText(input.value).then(done, copy);
+	} else {
+		copy();
+	}
+});

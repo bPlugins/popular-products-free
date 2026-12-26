@@ -1,15 +1,15 @@
 {
-	"apiVersion": "1",
+	"apiVersion": 3,
 	"name": "wpp/popular-products",
-	"title": "WooCommerce Popular Products",
-	"description": "Display WooCommerce Popular Products",
+	"title": "Popular Products for WooCommerce",
+	"description": "Show your best-selling WooCommerce products.",
 	"category": "widgets",
 	"keywords": [
 		"woocommerce",
 		"popular products",
 		"best selling products"
 	],
-	"textdomain": "popular-products",
+	"textdomain": "popular-products-block",
 	"attributes": {
 		"align": {
 			"type": "string",
@@ -428,6 +428,5 @@
 	"editorScript":[ "file:./index.js","wp-server-side-render","wp-api"],
 	"editorStyle": "file:./index.css",
 	"style": "file:./view.css",
-	"render": "file:./render.php",
     "viewScript": ["file:./view.js", "react", "react-dom"]
 }

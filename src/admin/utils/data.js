@@ -1,295 +1,208 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 
-	const slug = 'popular-products-block';
+import pluginIcon from '../images/icon-128x128.png';
+import pluginThumbnail from '../images/icon.svg';
 
-	export const dashboardInfo = (info) => {
-		const { version, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
+const slug = 'popular-products-block';
+const demoUrl = 'https://bblockswp.com/demo/woocommerce-popular-products/';
 
-		return {
-		name: `Popular Products Block`,
-		displayName: `Popular Products Block  for WooCommerce – Show Most Viewed or Sold Products`,
-		description:
-		"Popular Products Block for WooCommerce is a block plugin by which you can showcase the most popular WooCommerce product in block Widgets, or anywhere in the block editor area.",
+export const dashboardInfo = (info) => {
+	const { version, adminUrl = '', googleFonts = false, googleFontsNonce = '' } = info;
+
+	return {
+		name: __('Popular Products Block', 'popular-products-block'),
+		description: __('Show your best-selling WooCommerce products in the block editor, or anywhere with a shortcode.', 'popular-products-block'),
 		slug,
 		version,
-		displayOurPlugins: true,
+		displayOurPlugins: false,
+		// Bundled with the plugin, so the dashboard loads nothing from WordPress.org.
 		media: {
-		logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-		banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-		thumbnail: `https://ps.w.org/popular-products-block/assets/icon-128x128.png?rev=2767670`,
+			logo: pluginIcon,
+			thumbnail: pluginThumbnail
 		},
 		pages: {
-		org: `https://wordpress.org/plugins/${slug}/`,
-		docs: `https://bplugins.com/docs/${slug}/`,
-		pricing: `https://bplugins.com/products/${slug}/pricing`,
+			org: `https://wordpress.org/plugins/${slug}/`,
+			landing: demoUrl,
+			docs: `https://wordpress.org/plugins/${slug}/#installation`
 		},
 		freemius: {
-		product_id: 23435,
-		plan_id: 39275,
-		public_key: "pk_58c4b78f3e4cb20be9934c9f248a4",
+			product_id: 23435,
+			plan_id: 39275
+		},
+		startButton: {
+			label: __('Start Now', 'popular-products-block'),
+			url: `${adminUrl}post-new.php?post_type=wppb`
 		},
 		adminUrl,
-		deleteDataOnUninstall,
-		uninstallNonce,
+		googleFonts,
+		googleFontsNonce
 	};
-	}
+};
 
-	export const welcomeInfo = (adminUrl = "") => ({
-		// Hero card keyword chips
-		keywords: ["Popular Products", "Shortcode", "WooCommerce"],
-		keywordsLabel: "Features",
+export const welcomeInfo = (adminUrl = '') => ({
+	keywords: [__('Popular Products', 'popular-products-block'), __('Shortcode', 'popular-products-block'), __('WooCommerce', 'popular-products-block')],
+	keywordsLabel: __('Features', 'popular-products-block'),
 
-		// Getting Started tabbed steps
-		gettingStarted: {
-			tabs: [
-				{
-					key: "gutenberg",
-					label: "Gutenberg",
-					steps: [
-						{
-							num: 1,
-							title: "Add the Block",
-							body: "Open the block editor. Click <strong>+</strong> or type <strong>/Popular Products</strong>.",
-							link: { url: `${adminUrl}post-new.php`, label: "Open Editor" },
-						},
-						{
-							num: 2,
-							title: "Pick a Layout",
-							body: "Choose a layout — <strong>Grid</strong>, <strong>Masonry</strong>, <strong>Slider</strong>, or <strong>Ticker</strong>.",
-						},
-						{
-							num: 3,
-							title: "Configure Products",
-							body: "Set the number of products, ordering, and the elements you want to display.",
-						},
-						{
-							num: 4,
-							title: "Style & Publish",
-							body: "Adjust colors, typography, spacing, and card styling, then publish.",
-						},
-					],
-				},
-				{
-					key: "shortcode",
-					label: "Shortcode",
-					steps: [
-						{
-							num: 1,
-							title: "Create a Popular Products Block",
-							body: "Go to <strong>Popular Products -> Add New</strong> in your admin menu.",
-							link: { url: `${adminUrl}post-new.php?post_type=wppb`, label: "Add New" },
-						},
-						{
-							num: 2,
-							title: "Build & Publish",
-							body: "Configure the layout and product options, then <strong>Publish</strong> the post.",
-						},
-						{
-							num: 3,
-							title: "Copy the Shortcode",
-							body: "Go to <strong>Popular Products -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[wppb id=\"123\"]</code>).",
-							link: { url: `${adminUrl}edit.php?post_type=wppb`, label: "All ShortCodes" },
-						},
-						{
-							num: 4,
-							title: "Paste & Display",
-							body: "Paste the shortcode into any post, page, widget, or page builder layout.",
-						},
-					],
-				},
-				{
-					key: "elementor",
-					label: "Elementor",
-					steps: [
-						{
-							num: 1,
-							title: "Create a Popular Products Block",
-							body: "Go to <strong>Popular Products -> Add New</strong> to build and publish a block, then copy its shortcode.",
-							link: { url: `${adminUrl}post-new.php?post_type=wppb`, label: "Add New" },
-						},
-						{
-							num: 2,
-							title: "Edit with Elementor",
-							body: "Open any post or page in the <strong>Elementor</strong> editor.",
-						},
-						{
-							num: 3,
-							title: "Add Shortcode Widget",
-							body: "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
-						},
-						{
-							num: 4,
-							title: "Paste Shortcode",
-							body: "Paste your shortcode (e.g., <code>[wppb id=\"123\"]</code>) into the widget input field and save your changes.",
-						},
-					],
-				},
-				{
-					key: "php",
-					label: "PHP",
-					steps: [
-						{
-							num: 1,
-							title: "Get the ID",
-							body: "Go to <strong>Popular Products -> ShortCodes</strong> and note the <strong>ID</strong> of the block you want to embed.",
-							link: { url: `${adminUrl}edit.php?post_type=wppb`, label: "All ShortCodes" },
-						},
-						{
-							num: 2,
-							title: "Copy PHP Function",
-							body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[wppb id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
-						},
-						{
-							num: 3,
-							title: "Insert in Template",
-							body: "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.",
-						},
-						{
-							num: 4,
-							title: "Replace ID & Save",
-							body: "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your block.",
-						},
-					],
-				},
-			],
-		},
-
-		// Changelogs — each list item starts with <strong>Type:</strong> for badges
-		changelogs: [
+	// Getting Started tabbed steps
+	gettingStarted: {
+		tabs: [
 			{
-				version: "2.0.3 - 02 December, 2026",
-				type: "new",
-				list: [
-					"<strong>New:</strong> Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.",
-				],
-			},
-			{
-				version: "2.0.2",
-				type: "update",
-				list: [
-					"<strong>Update</strong>: Added Black Friday & Cyber Monday (BFCM) promotional banner.",
-				],
-			},
-				{
-				version: "2.0.",
-				type: "update",
-				list: [
-					
-					"<strong>Update:</strong> Added a modern and intuitive dashboard layout.",
-				],
-			},
-			{
-				version: "2.0.0",
-				type: "update",
-				list: [
-					
-					"<strong>New:</strong> 2+ ready-to-use product templates.",
-				],
-			},
-		],
-		changelogsLimit: 6,
-		changelogsReadMoreLabel: "View More Changelogs",
-
-		// Pro upsell bullets (free users only)
-		proFeatures: [
-			"Free + Pro Features: The Pro version includes everything that’s available in the free version.",
-			"Universal Shortcodes: Compatible with all page builders.",
-			"Templates: Includes 2+ ready-to-use templates.",
-			"Element Visibility Control: Show or hide any product element as needed.",
-			"Price & Discount Control: Manage product prices and discount tags easily.",
-			"Color & Typography Settings: Customize colors and typography for all elements.",
-			"Product Card Styling: Control background, padding, and shadow options.",
-			"Image Customization: Adjust image width, height, and object-fit settings.",
-			"Section Styling: Customize section padding, margin, and background.",
-			"Review Count Display: Show review counts with styling options.",
-			"Average Rating Display: Control rating colors and typography.",
-			"Responsive Design: Fully responsive and mobile-friendly layout.",
-			"Beginner-Friendly: Easy to use and simple to customize.",
-		],
-	});
-
-	export const demoInfo = {
-	demos: [
-
-
-				{
-					title: 'Default',
-					type: 'iframe',
-					url: 'https://bblockswp.com/demo/default-recent-products/'
-				},
-				{
-					title: 'Theme-1',
-					type: 'iframe',
-					url: 'https://bblockswp.com/demo/theme-1-recent-products/'
-				},
+				key: "gutenberg",
+				label: "Gutenberg",
+				steps: [
 					{
-					title: 'Theme-2',
-					type: 'iframe',
-					url: 'https://bblockswp.com/demo/theme-2-recent-products/'
-				}
+						num: 1,
+						title: "Add the Block",
+						body: "Open the block editor. Click <strong>+</strong> or type <strong>/Popular Products</strong>.",
+						link: { url: `${adminUrl}post-new.php`, label: "Open Editor" },
+					},
+					{
+						num: 2,
+						title: "Set the Columns",
+						body: "Choose the columns for desktop, tablet and mobile, and the column and row gaps.",
+					},
+					{
+						num: 3,
+						title: "Configure Products",
+						body: "Set the number of products, filter by stock or category, and choose the elements to display.",
+					},
+					{
+						num: 4,
+						title: "Style & Publish",
+						body: "Adjust colors, typography, spacing, and card styling, then publish.",
+					},
+				],
+			},
+			{
+				key: "shortcode",
+				label: "Shortcode",
+				steps: [
+					{
+						num: 1,
+						title: "Create a Popular Products Block",
+						body: "Go to <strong>Popular Products -> Add New</strong> in your admin menu.",
+						link: { url: `${adminUrl}post-new.php?post_type=wppb`, label: "Add New" },
+					},
+					{
+						num: 2,
+						title: "Build & Publish",
+						body: "Configure the layout and product options, then <strong>Publish</strong> the post.",
+					},
+					{
+						num: 3,
+						title: "Copy the Shortcode",
+						body: "Go to <strong>Popular Products -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[wppb id=\"123\"]</code>).",
+						link: { url: `${adminUrl}edit.php?post_type=wppb`, label: "All ShortCodes" },
+					},
+					{
+						num: 4,
+						title: "Paste & Display",
+						body: "Paste the shortcode into any post, page, widget, or page builder layout.",
+					},
+				],
+			},
+			{
+				key: "elementor",
+				label: "Elementor",
+				steps: [
+					{
+						num: 1,
+						title: "Create a Popular Products Block",
+						body: "Go to <strong>Popular Products -> Add New</strong> to build and publish a block, then copy its shortcode.",
+						link: { url: `${adminUrl}post-new.php?post_type=wppb`, label: "Add New" },
+					},
+					{
+						num: 2,
+						title: "Edit with Elementor",
+						body: "Open any post or page in the <strong>Elementor</strong> editor.",
+					},
+					{
+						num: 3,
+						title: "Add Shortcode Widget",
+						body: "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
+					},
+					{
+						num: 4,
+						title: "Paste Shortcode",
+						body: "Paste your shortcode (e.g., <code>[wppb id=\"123\"]</code>) into the widget input field and save your changes.",
+					},
+				],
+			},
+			{
+				key: "php",
+				label: "PHP",
+				steps: [
+					{
+						num: 1,
+						title: "Get the ID",
+						body: "Go to <strong>Popular Products -> ShortCodes</strong> and note the <strong>ID</strong> of the block you want to embed.",
+						link: { url: `${adminUrl}edit.php?post_type=wppb`, label: "All ShortCodes" },
+					},
+					{
+						num: 2,
+						title: "Copy PHP Function",
+						body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[wppb id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+					},
+					{
+						num: 3,
+						title: "Insert in Template",
+						body: "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.",
+					},
+					{
+						num: 4,
+						title: "Replace ID & Save",
+						body: "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your block.",
+					},
+				],
+			},
+		],
+	},
 
+	// Changelogs: each list item starts with <strong>Type:</strong> for badges
+	changelogs: [
+		{
+			version: '2.0.3 - 02 December, 2026',
+			type: 'new',
+			list: ['<strong>New:</strong> Added a Black Friday deal page.']
+		},
+		{
+			version: '2.0.2',
+			type: 'update',
+			list: ['<strong>Update:</strong> Added Black Friday & Cyber Monday (BFCM) promotional banner.']
+		},
+		{
+			version: '2.0.1 - 08 July, 2026',
+			type: 'update',
+			list: ['<strong>Update:</strong> Added a modern and intuitive dashboard layout.']
+		},
+		{
+			version: '2.0.0 - 24 June, 2026',
+			type: 'fixed',
+			list: ['<strong>Fixed:</strong> CDN loading issue on page load.']
+		}
+	],
+	changelogsLimit: 6,
+	changelogsReadMoreLabel: __('View More Changelogs', 'popular-products-block')
+});
 
-
+export const demoInfo = {
+	demos: [
+		{
+			title: __('Popular Products', 'popular-products-block'),
+			description: __('The free design and the Pro templates.', 'popular-products-block'),
+			url: demoUrl
+		}
 	]
-}
-	export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
+};
+
+export const pricingInfo = {
 	pluginId: 23435,
 	planId: 39275,
 	licenses: [1, 3, null],
 	button: {
-		label: "Buy Now ➜",
+		label: __('Buy Now ➜', 'popular-products-block')
 	},
 	featured: {
-		selected: 3, // choose from licenses item
-	},
-	};
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (WPP\Inc\Deal).
-export const dealPageInfo = (info) => {
-	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-	const { media, freemius } = dashboardInfo({ version });
-	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-	return {
-		name: 'Popular Products Block',
-		version,
-		media,
-		freemius,
-		deal: {
-			endTime,
-			discount,
-			upTo,
-			coupon,
-			label: __('Black Friday · Cyber Monday', 'popular-products'),
-			licenses: [1, 3, null],
-			featured: 'unlimited',
-			cycles: ['lifetime'],
-			hero: {
-				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock ready-made templates, price & discount controls and full product card styling.', 'popular-products')
-			},
-			spotlight: {
-				licenses: 1,
-				cycle: 'lifetime',
-				items: [
-					{ title: __('2+ Ready-Made Templates', 'popular-products'), description: __('Polished product layouts, ready in one click', 'popular-products') },
-					{ title: __('Advanced Element Visibility', 'popular-products'), description: __('Show or hide any part of the product card', 'popular-products') },
-					{ title: __('Price & Discount Controls', 'popular-products'), description: __('Style prices and sale tags your way', 'popular-products') },
-					{ title: __('Color & Typography Settings', 'popular-products'), description: __('Custom colors and fonts for every element', 'popular-products') },
-					{ title: __('Product Card Styling', 'popular-products'), description: __('Background, padding and shadow for each card', 'popular-products') },
-					{ title: __('Image Size & Fit Control', 'popular-products'), description: __('Set image width, height and object-fit', 'popular-products') }
-				]
-			},
-			pricingUrl: `https://checkout.freemius.com/plugin/23435/plan/39275/?${utm}`,
-			supportUrl: 'https://bplugins.com/support/',
-			dashboardUrl,
-			terms: sprintf(
-				/* translators: %s: Last day of the sale. */
-				__('Sale ends %s. Prices are in USD.', 'popular-products'),
-				endDate
-			)
-		}
-	};
+		selected: 3 // choose from licenses item
+	}
 };
