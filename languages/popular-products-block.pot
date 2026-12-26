@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Popular Products Block 2.0.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/popular-products\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/popular-products-block/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T02:29:12+00:00\n"
+"POT-Creation-Date: 2026-12-26T04:26:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: popular-products-block\n"
@@ -53,15 +53,15 @@ msgstr ""
 msgid "No product found! Please add some or change query..."
 msgstr ""
 
-#: inc/class-ppblock-block.php:204
+#: inc/class-ppblock-block.php:206
 msgid "Placeholder"
 msgstr ""
 
-#: inc/class-ppblock-block.php:246
+#: inc/class-ppblock-block.php:248
 msgid "Sale"
 msgstr ""
 
-#: inc/class-ppblock-block.php:247
+#: inc/class-ppblock-block.php:249
 msgid "Product on sale"
 msgstr ""
 
@@ -106,6 +106,7 @@ msgid "ShortCode"
 msgstr ""
 
 #: inc/class-ppblock-shortcode.php:45
+#: build/admin-dashboard.js:1
 msgid "Add New"
 msgstr ""
 
@@ -144,7 +145,6 @@ msgid "Copy To Clipboard"
 msgstr ""
 
 #: index.php:80
-#: build/admin-dashboard.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -177,10 +177,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "View Demos"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Free Plan"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -267,6 +263,14 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get Pro"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -624,14 +628,6 @@ msgid "Toggle navigation"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Our Plugins"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Upgrade Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:1
 msgid "Welcome"
 msgstr ""
 
@@ -692,6 +688,58 @@ msgid "Dismiss"
 msgstr ""
 
 #: build/admin-dashboard.js:1
+msgid "Shortcode to show popular products anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Filter products by stock and category"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Responsive columns and gaps"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Show or hide product elements"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Typography and colors for title, price and button"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Product background, border and shadow"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Rating and sale tag colors"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "2+ ready-made templates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Price and discount controls"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Image size and object-fit"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Section spacing and background"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Review count display"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Typography for rating, category and sale tag"
+msgstr ""
+
+#: build/admin-dashboard.js:1
 msgid "Show your best-selling WooCommerce products in the block editor, or anywhere with a shortcode."
 msgstr ""
 
@@ -709,6 +757,150 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Features"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add the Block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open the block editor. Click <strong>+</strong> or type <strong>/Popular Products</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Set the Columns"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Choose the columns for desktop, tablet and mobile, and the column and row gaps."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Configure Products"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Set the number of products, filter by stock or category, and choose the elements to display."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Style & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Adjust colors, typography, spacing, and card styling, then publish."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Create a Popular Products Block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Popular Products -> Add New</strong> in your admin menu."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Build & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Configure the layout and product options, then <strong>Publish</strong> the post."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Popular Products -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[wppb id=\"123\"]</code>)."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "All ShortCodes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste & Display"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste the shortcode into any post, page, widget, or page builder layout."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Popular Products -> Add New</strong> to build and publish a block, then copy its shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Edit with Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open any post or page in the <strong>Elementor</strong> editor."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste your shortcode (e.g., <code>[wppb id=\"123\"]</code>) into the widget input field and save your changes."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "PHP"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get the ID"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Popular Products -> ShortCodes</strong> and note the <strong>ID</strong> of the block you want to embed."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy PHP Function"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[wppb id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Insert in Template"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Replace ID & Save"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your block."
 msgstr ""
 
 #: build/admin-dashboard.js:1

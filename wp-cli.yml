@@ -1,0 +1,3 @@
+# Read by WP-CLI when it runs in this folder (npm run i18n-pot).
+i18n make-pot:
+  headers: '{"Report-Msgid-Bugs-To":"https://wordpress.org/support/plugin/popular-products-block/"}'

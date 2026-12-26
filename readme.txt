@@ -129,7 +129,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 = 2.0.4 - 26 December, 2026 =
-* Security: Draft, private and hidden products no longer appear in the block. Block style values are now validated.
+* Security: Draft, private, hidden and password-protected products no longer appear in the block. Block style values are now validated.
 * New: "Load Google Fonts" setting, off by default. If your blocks use a Google font, the plugin asks an administrator before loading it, and shows a standard font until then.
 * Fixed: Fatal error on pages with the block when WooCommerce is not active.
 * Updated: Core blocks can be added to a ShortCode.

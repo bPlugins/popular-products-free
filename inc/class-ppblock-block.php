@@ -110,7 +110,8 @@ class PPBlock_Block {
 	}
 
 	/**
-	 * The best-selling products that every visitor may see: published and not hidden from the catalog.
+	 * The best-selling products that every visitor may see: published, not hidden from the catalog
+	 * and not protected by a password.
 	 *
 	 * @param array $attributes Block attributes.
 	 * @return WC_Product[]
@@ -122,6 +123,7 @@ class PPBlock_Block {
 			[
 				'status'       => 'publish',
 				'visibility'   => 'catalog',
+				'has_password' => false,
 				'limit'        => max( 1, min( self::MAX_PRODUCTS, $limit ) ),
 				'meta_key'     => 'total_sales', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Sorting by sales is what the block does.
 				'orderby'      => [

@@ -5,6 +5,7 @@ const ESLintPlugin = require('eslint-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const AssetPhpGuardPlugin = require('./tools/asset-php-guard-plugin');
 const ScopeEditorCssPlugin = require('./tools/scope-editor-css-plugin');
+const StyleOnlyEntryPlugin = require('./tools/style-only-entry-plugin');
 
 const bplTools = path.resolve(__dirname, '../bpl-tools');
 const tool = name => path.resolve(__dirname, 'tools', name);
@@ -20,12 +21,14 @@ module.exports = {
 	...defaultConfig,
 	entry: {
 		...defaultConfig.entry(),
+		view: './src/style.scss',
 		'admin-dashboard': './src/admin/dashboard.js',
 		'admin-post': './src/admin/post.js'
 	},
 	resolve: {
 		...defaultConfig.resolve,
-		// bpl-tools (../bpl-tools, outside this folder) resolves its packages from this plugin's node_modules first.
+		// bpl-tools (../bpl-tools, outside this folder) resolves its packages from this plugin's node_modules first,
+		// so package-lock.json fixes their versions (immer, select-pure) and every build is the same.
 		modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
 		alias: {
 			...defaultConfig.resolve?.alias,
@@ -53,6 +56,13 @@ module.exports = {
 				enforce: 'pre',
 				use: [tool('add-text-domain-loader.js')]
 			},
+			// The padlock and crown icons stay out of the bundle: nothing in this plugin is locked.
+			{
+				test: /[\\/]Admin[\\/]utils[\\/]icons\.js$/,
+				include: bplTools,
+				enforce: 'pre',
+				use: [tool('drop-lock-icons-loader.js')]
+			},
 			// Saved colours are checked before the ColorsControl swatches show them.
 			{
 				test: /[\\/]Components[\\/]ColorsControl[\\/]ColorsControl\.js$/,
@@ -72,6 +82,8 @@ module.exports = {
 		new AssetPhpGuardPlugin(),
 		// bpl-tools' global editor rules scoped to this block; unused rules dropped.
 		new ScopeEditorCssPlugin(),
+		// build/view.css is the front-end stylesheet; there is no front-end script.
+		new StyleOnlyEntryPlugin('view'),
 		// Licence texts of the bundled dashboard fonts, next to the font files.
 		new CopyWebpackPlugin({ patterns: [{ from: 'src/admin/fonts/OFL-*.txt', to: 'fonts/[name][ext]' }] })
 	],
