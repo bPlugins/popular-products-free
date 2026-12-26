@@ -86,7 +86,7 @@
 			"default": {}
 		},
 		"productShadow": {
-			"type": "object",
+			"type": ["array", "object"],
 			"default": {}
 		},
 		"titleTypo": {

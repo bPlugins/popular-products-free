@@ -36,7 +36,7 @@ for (const file of ['src/block.json', 'build/block.json']) {
 			errors.push(`${file}: attribute "${attr}" was removed or renamed`);
 			continue;
 		}
-		if (now.type !== def.type) {
+		if (!isDeepStrictEqual(now.type, def.type)) {
 			errors.push(`${file}: attribute "${attr}" type changed (${def.type} -> ${now.type})`);
 		}
 		if (!isDeepStrictEqual(now.default, def.default)) {

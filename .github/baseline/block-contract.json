@@ -1,5 +1,5 @@
 {
-	"_comment": "Saved blocks depend on these. CI fails when one changes. apiVersion went from 1 to 3 with the WordPress.org fixes (dynamic block, saved content unchanged).",
+	"_comment": "Saved blocks depend on these. CI fails when one changes. apiVersion went from 1 to 3 with the WordPress.org fixes (dynamic block, saved content unchanged). productShadow also accepts an array: the Shadow control saves a list, which the object-only type threw away.",
 	"name": "wpp/popular-products",
 	"apiVersion": 3,
 	"supports": {
@@ -85,7 +85,7 @@
 			"default": {}
 		},
 		"productShadow": {
-			"type": "object",
+			"type": ["array", "object"],
 			"default": {}
 		},
 		"titleTypo": {

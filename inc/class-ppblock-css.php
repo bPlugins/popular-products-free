@@ -51,7 +51,7 @@ class PPBlock_CSS {
 				self::declaration( 'text-align', $align )
 				. self::background( $attributes['productBG'] ?? [] )
 				. self::border( $border )
-				. self::declaration( 'box-shadow', self::shadow( $attributes['productShadow'] ?? [] ) )
+				. self::declaration( 'box-shadow', self::shadows( $attributes['productShadow'] ?? [] ) )
 			)
 			. self::rule(
 				"$product .wppProductImg",
@@ -217,7 +217,24 @@ class PPBlock_CSS {
 	}
 
 	/**
-	 * Value of box-shadow.
+	 * Value of box-shadow for a list of shadows, as the Shadow control saves them. A single shadow
+	 * (the format of older blocks) works too.
+	 *
+	 * @param mixed $shadows Saved shadows.
+	 * @return string
+	 */
+	private static function shadows( $shadows ) {
+		$shadows = self::arr( $shadows );
+
+		if ( ! isset( $shadows[0] ) ) {
+			return self::shadow( $shadows );
+		}
+
+		return implode( ', ', array_map( [ __CLASS__, 'shadow' ], $shadows ) );
+	}
+
+	/**
+	 * Value of one shadow.
 	 *
 	 * @param mixed $shadow Saved shadow.
 	 * @return string
@@ -232,7 +249,9 @@ class PPBlock_CSS {
 
 		$parts[] = self::color( $shadow['color'] ?? '', '#7090b0' );
 
-		if ( ! empty( $shadow['isInset'] ) ) {
+		// The editor preview can send the text "false".
+		$inset = $shadow['isInset'] ?? false;
+		if ( is_scalar( $inset ) && wp_validate_boolean( $inset ) ) {
 			$parts[] = 'inset';
 		}
 
