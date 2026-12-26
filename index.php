@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Popular Products Block
  * Description:       Show your best-selling WooCommerce products in a block or with a shortcode.
- * Version:           2.0.3
+ * Version:           2.0.4
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -47,7 +47,7 @@ $ppblock_pro_active = ( static function () {
 } )();
 
 if ( ! $ppblock_pro_active && ! defined( 'PPBLOCK_VERSION' ) ) {
-	define( 'PPBLOCK_VERSION', '2.0.3' );
+	define( 'PPBLOCK_VERSION', '2.0.4' );
 	define( 'PPBLOCK_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'PPBLOCK_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

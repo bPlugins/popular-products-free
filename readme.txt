@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, woocommerce, popular products, best-selling products, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -128,6 +128,14 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 2.0.4 - 26 December, 2026 =
+* Security: Draft, private and hidden products no longer appear in the block. Block style values are now validated.
+* New: "Load Google Fonts" setting, off by default. If your blocks use a Google font, the plugin asks an administrator before loading it, and shows a standard font until then.
+* Fixed: Fatal error on pages with the block when WooCommerce is not active.
+* Updated: Core blocks can be added to a ShortCode.
+* Updated: The dashboard no longer loads prices, fonts or demos from other sites. Demos open in a new tab.
+* Removed: Freemius opt-in, promotional banner, Black Friday deal page, Our Plugins page and the "Delete data on uninstall" option, which had no effect.
+
 = 2.0.3 - 02 December, 2026 =
 * Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
 
@@ -168,7 +176,7 @@ Terms: https://bplugins.com/terms-of-service/ - Privacy: https://bplugins.com/pr
 
 The JavaScript and CSS in the `build` folder are compiled from human-readable source code that is not in the plugin zip. It is public:
 
-* Plugin source: https://github.com/bPlugins/popular-products-free (tag v2.0.3)
+* Plugin source: https://github.com/bPlugins/popular-products-free (tag v2.0.4)
 * bpl-tools, the component library shared by bPlugins plugins: https://github.com/bPlugins/bpl-tools (tag v3.1.2)
 
 To build:

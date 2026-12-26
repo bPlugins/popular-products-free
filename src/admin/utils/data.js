@@ -161,6 +161,18 @@ export const welcomeInfo = (adminUrl = '') => ({
 	// Changelogs: each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
 		{
+			version: '2.0.4 - 26 December, 2026',
+			type: 'new',
+			list: [
+				'<strong>Security:</strong> Draft, private and hidden products no longer appear in the block. Block style values are now validated.',
+				'<strong>New:</strong> "Load Google Fonts" setting, off by default. The plugin asks before it loads a Google font.',
+				'<strong>Fixed:</strong> Fatal error on pages with the block when WooCommerce is not active.',
+				'<strong>Update:</strong> Core blocks can be added to a ShortCode.',
+				'<strong>Update:</strong> The dashboard no longer loads prices, fonts or demos from other sites.',
+				'<strong>Remove:</strong> Freemius opt-in, promotional banner, Black Friday deal page and Our Plugins page.'
+			]
+		},
+		{
 			version: '2.0.3 - 02 December, 2026',
 			type: 'new',
 			list: ['<strong>New:</strong> Added a Black Friday deal page.']
