@@ -23,7 +23,7 @@ WooCommerce is required.
 
 
 = Key Features – Free Version =
-- **Shortcode**: Build a product grid under Popular Products > Add New and show it anywhere, in page builders too, with `[wppb id="123"]`.
+- **Shortcode**: Build a product grid under Popular Products > ShortCodes > Add New and show it anywhere, in page builders too, with `[wppb id="123"]`.
 - **Query**: Choose how many products to show, and filter them by stock status and category.
 - **Layout**: Set the columns for desktop, tablet and mobile, and the column and row gaps.
 - **Element Show/Hide**: Show or hide the product image, title, rating, price and add to cart button.
@@ -168,7 +168,7 @@ Only when an administrator clicks a buy or upgrade button on the plugin's Pricin
 Terms: https://freemius.com/terms/ - Privacy: https://freemius.com/privacy/
 
 = bPlugins demo and support pages =
-The demo and support links in the dashboard and the block settings open pages on bblockswp.com, bplugins.com and wordpress.org in a new tab when an administrator or editor clicks them. Nothing is loaded from these sites before a click.
+The demo, support and community links open pages on bblockswp.com, bplugins.com, wordpress.org and facebook.com in a new tab, and only on a click: in the plugin's dashboard by an administrator, in the block settings by any user who can edit posts. Nothing is loaded from these sites before a click.
 Terms: https://bplugins.com/terms-of-service/ - Privacy: https://bplugins.com/privacy-policy/
 
 
@@ -190,7 +190,7 @@ The source is in `src/` and the build helpers are in `tools/`.
 Bundled third-party code and fonts:
 
 * bpl-tools (bPlugins; not the Freemius SDK), GPL-2.0-or-later
-* Immer, MIT: https://github.com/immerjs/immer
-* React Router, MIT: https://github.com/remix-run/react-router
-* SelectPure, MIT: https://github.com/dudyn5ky1/select-pure
+* Immer 11.2.26, MIT: https://github.com/immerjs/immer
+* React Router 7.18.8, MIT: https://github.com/remix-run/react-router
+* SelectPure 0.6.3, MIT: https://www.npmjs.com/package/select-pure
 * Lato and Roboto fonts (dashboard only), SIL Open Font License 1.1 (licence texts in `build/fonts/`)
