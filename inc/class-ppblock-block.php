@@ -25,6 +25,11 @@ class PPBlock_Block {
 	const MAX_PRODUCTS = 60;
 
 	/**
+	 * Alignments a block can have. '' is a block without one.
+	 */
+	const ALIGNMENTS = [ '', 'none', 'left', 'center', 'right', 'wide', 'full' ];
+
+	/**
 	 * Hooks.
 	 */
 	public function __construct() {
@@ -83,7 +88,7 @@ class PPBlock_Block {
 
 		$block_id = preg_replace( '/[^A-Za-z0-9_-]/', '', is_string( $attributes['cId'] ?? '' ) ? $attributes['cId'] ?? '' : '' );
 		$id       = 'wppPopularProducts-' . $block_id;
-		$classes  = 'wp-block-wpp-popular-products ' . $this->text( $attributes, 'className' ) . ' align' . $this->text( $attributes, 'align' );
+		$classes  = 'wp-block-wpp-popular-products ' . $this->text( $attributes, 'className' ) . ' align' . $this->align( $attributes );
 		$columns  = is_array( $attributes['columns'] ?? null ) ? $attributes['columns'] : [];
 		?>
 		<div class="<?php echo esc_attr( $classes ); ?>" id="<?php echo esc_attr( $id ); ?>">
@@ -273,6 +278,19 @@ class PPBlock_Block {
 	 */
 	private function columns( $columns, $device, $fallback ) {
 		return is_numeric( $columns[ $device ] ?? null ) ? max( 1, min( 12, (int) $columns[ $device ] ) ) : $fallback;
+	}
+
+	/**
+	 * Alignment of the block: the first word of the saved value when it is a known alignment, otherwise ''. So
+	 * the value can add no other class, and a block keeps its width: an unknown alignment never had any CSS.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return string
+	 */
+	private function align( $attributes ) {
+		$align = preg_split( '/\s/', $this->text( $attributes, 'align' ), 2 )[0];
+
+		return in_array( $align, self::ALIGNMENTS, true ) ? $align : '';
 	}
 
 	/**
