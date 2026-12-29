@@ -100,7 +100,7 @@ const PostServerSideRender = ({
   return (
     <Placeholder showLoader={isLoading}>
       {errorMsg ? (
-        <div className="wppError">
+        <div className="wppError ppblockError">
           <strong>{__("Error:", "popular-products-block")}</strong> {errorMsg}
         </div>
       ) : (
@@ -172,9 +172,9 @@ export default withSelect((select) => {
 })(Edit);
 
 const Loading = ({ children, showLoader }) => (
-  <div className={`wppLoader ${showLoader ? "showLoader" : ""}`}>
+  <div className={`wppLoader ppblockLoader ${showLoader ? "showLoader" : ""}`}>
     {showLoader && (
-      <h3 className="wppLoading">
+      <h3 className="wppLoading ppblockLoading">
         <Spinner /> {__("Loading...", "popular-products-block")}
       </h3>
     )}
