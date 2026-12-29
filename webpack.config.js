@@ -56,9 +56,9 @@ module.exports = {
 				enforce: 'pre',
 				use: [tool('add-text-domain-loader.js')]
 			},
-			// The padlock and crown icons stay out of the bundle: nothing in this plugin is locked.
+			// Unused padlock, key and crown icons stay out of the bundle: nothing in this plugin is locked.
 			{
-				test: /[\\/]Admin[\\/]utils[\\/]icons\.js$/,
+				test: /[\\/]bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/,
 				include: bplTools,
 				enforce: 'pre',
 				use: [tool('drop-lock-icons-loader.js')]
@@ -69,6 +69,13 @@ module.exports = {
 				include: bplTools,
 				enforce: 'pre',
 				use: [tool('safe-step-body-loader.js')]
+			},
+			// An unused method that would request an address.
+			{
+				test: /[\\/]bpl-tools[\\/]utils[\\/]common\.js$/,
+				include: bplTools,
+				enforce: 'pre',
+				use: [tool('drop-sanitize-file-loader.js')]
 			},
 			// Saved colours are checked before the ColorsControl swatches show them.
 			{

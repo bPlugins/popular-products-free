@@ -1,20 +1,28 @@
 /**
- * Webpack loader (see webpack.config.js) for bpl-tools Admin/utils/icons.js.
+ * Webpack loader (see webpack.config.js) for bpl-tools Admin/utils/icons.js and utils/icons.js.
  *
- * The padlock and crown icons mark locked or Pro features in other bPlugins products. This free plugin
- * locks nothing and shows neither, but webpack keeps them in the bundle because the icons share one file.
+ * The padlock, key and crown icons mark locked, licensed or Pro features in other bPlugins products. This
+ * free plugin renders none of the icons below, but webpack keeps them in the bundle because the icons of a
+ * file share one module.
  * Fails the build when an icon is no longer found, so the removal can never stop working silently.
  */
-const ICONS = ['crownIcon', 'upgradeProIcon'];
+const { sep } = require('path');
+
+// The dashboard icons. Nothing in the bundle imports them.
+const ADMIN_ICONS = ['crownIcon', 'upgradeProIcon', 'keyIcon'];
+// The editor icons. The bpl-tools Notice (not used here either) imports the crown, so its name stays, empty.
+const EDITOR_ICONS = ['crownIcon'];
 
 module.exports = function dropLockIconsLoader(source) {
-	return ICONS.reduce((code, name) => {
+	const isAdmin = this.resourcePath.split(sep).join('/').endsWith('/Admin/utils/icons.js');
+
+	return (isAdmin ? ADMIN_ICONS : EDITOR_ICONS).reduce((code, name) => {
 		const icon = new RegExp(`export const ${name} = <svg[\\s\\S]*?</svg>;?`);
 
 		if (!icon.test(code)) {
-			throw new Error(`drop-lock-icons-loader: "${name}" not found in ${this.resourcePath}. Check bpl-tools Admin/utils/icons.js.`);
+			throw new Error(`drop-lock-icons-loader: "${name}" not found in ${this.resourcePath}. Check the bpl-tools icons.`);
 		}
 
-		return code.replace(icon, '');
+		return code.replace(icon, isAdmin ? '' : `export const ${name} = null;`);
 	}, source);
 };
