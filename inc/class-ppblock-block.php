@@ -81,7 +81,7 @@ class PPBlock_Block {
 
 		if ( ! $products ) {
 			?>
-			<h3 class="wppNoProductFound"><?php esc_html_e( 'No product found! Please add some or change query...', 'popular-products-block' ); ?></h3>
+			<h3 class="wppNoProductFound ppblockNoProductFound"><?php esc_html_e( 'No product found! Please add some or change query...', 'popular-products-block' ); ?></h3>
 			<?php
 			return ob_get_clean();
 		}
@@ -98,7 +98,7 @@ class PPBlock_Block {
 			}
 
 			printf(
-				'<div class="wppPopularProducts columns-%1$d columns-tablet-%2$d columns-mobile-%3$d">',
+				'<div class="wppPopularProducts columns-%1$d columns-tablet-%2$d columns-mobile-%3$d ppblockProducts ppblockColumns-%1$d ppblockColumns-tablet-%2$d ppblockColumns-mobile-%3$d">',
 				(int) $this->columns( $columns, 'desktop', 3 ),
 				(int) $this->columns( $columns, 'tablet', 2 ),
 				(int) $this->columns( $columns, 'mobile', 1 )
@@ -190,8 +190,8 @@ class PPBlock_Block {
 	}
 
 	/**
-	 * Prints one product. The old class names (productTitle…) stay next to the prefixed ones, because sites
-	 * may use them in their own CSS.
+	 * Prints one product. The old class names (wppProduct, productTitle…) stay next to the ppblock ones, because
+	 * sites may use them in their own CSS.
 	 *
 	 * @param WC_Product $product    Product.
 	 * @param array      $attributes Block attributes.
@@ -201,10 +201,10 @@ class PPBlock_Block {
 		$id   = $product->get_id();
 		$link = $product->get_permalink();
 		?>
-		<article class="wppProduct wppProduct-<?php echo esc_attr( $id ); ?>">
+		<article class="wppProduct wppProduct-<?php echo esc_attr( $id ); ?> ppblockProduct ppblockProduct-<?php echo esc_attr( $id ); ?>">
 			<?php if ( ! empty( $attributes['isImage'] ) ) : ?>
 				<a href="<?php echo esc_url( $link ); ?>">
-					<figure class="wppProductImg">
+					<figure class="wppProductImg ppblockProductImg">
 						<?php if ( has_post_thumbnail( $id ) ) : ?>
 							<?php echo wp_kses_post( get_the_post_thumbnail( $id ) ); ?>
 						<?php else : ?>
@@ -214,7 +214,7 @@ class PPBlock_Block {
 				</a>
 			<?php endif; ?>
 
-			<div class="wppProductDetails">
+			<div class="wppProductDetails ppblockProductDetails">
 				<?php if ( ! empty( $attributes['isTitle'] ) ) : ?>
 					<h3 class="productTitle ppblockTitle">
 						<a href="<?php echo esc_url( $link ); ?>"><?php echo wp_kses_post( $product->get_title() ); ?></a>
