@@ -63,6 +63,13 @@ module.exports = {
 				enforce: 'pre',
 				use: [tool('drop-lock-icons-loader.js')]
 			},
+			// The translated steps of the Welcome page are not printed as raw HTML.
+			{
+				test: /[\\/]Admin[\\/]Welcome[\\/]GettingStarted[\\/]index\.js$/,
+				include: bplTools,
+				enforce: 'pre',
+				use: [tool('safe-step-body-loader.js')]
+			},
 			// Saved colours are checked before the ColorsControl swatches show them.
 			{
 				test: /[\\/]Components[\\/]ColorsControl[\\/]ColorsControl\.js$/,
