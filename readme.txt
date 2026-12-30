@@ -192,5 +192,4 @@ Bundled third-party code and fonts:
 * bpl-tools (bPlugins; not the Freemius SDK), GPL-2.0-or-later
 * Immer, MIT: https://github.com/immerjs/immer
 * React Router, MIT: https://github.com/remix-run/react-router
-* SelectPure, MIT: https://github.com/dudyn5ky1/select-pure
 * Lato and Roboto fonts (dashboard only), SIL Open Font License 1.1 (licence texts in `build/fonts/`)
