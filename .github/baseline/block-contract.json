@@ -1,5 +1,5 @@
 {
-	"_comment": "Saved blocks depend on these. CI fails when one changes. apiVersion went from 1 to 3 with the WordPress.org fixes (dynamic block, saved content unchanged). productShadow also accepts an array: the Shadow control saves a list, which the object-only type threw away. The unused Pro defaults (styles.product, options) are gone: this plugin never reads them, and values a block saved are kept.",
+	"_comment": "Saved blocks depend on these. CI fails when one changes. apiVersion went from 1 to 3 with the WordPress.org fixes (dynamic block, saved content unchanged). The Shadow control saves productShadow as an object with a list; the bare list of 2.0.3 stays without effect. The unused Pro defaults (styles.product, options) are gone: this plugin never reads them, and values a block saved are kept.",
 	"name": "wpp/popular-products",
 	"apiVersion": 3,
 	"supports": {
@@ -85,10 +85,7 @@
 			"default": {}
 		},
 		"productShadow": {
-			"type": [
-				"array",
-				"object"
-			],
+			"type": "object",
 			"default": {}
 		},
 		"titleTypo": {

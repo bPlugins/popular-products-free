@@ -1,5 +1,6 @@
-// Columns
-.wppPopularProducts {
+// Columns. :where() keeps the strength of the old ".columns-3" rules, so a site's own CSS for .wppPopularProducts
+// still wins, and other elements with such a class are not touched.
+:where(.wppPopularProducts) {
 	@for $i from 1 through 12 {
 		&.columns-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);

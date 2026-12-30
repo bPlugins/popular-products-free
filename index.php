@@ -58,6 +58,20 @@ if ( ! $ppblock_pro_active && ! defined( 'PPBLOCK_VERSION' ) ) {
 	require_once PPBLOCK_DIR_PATH . 'inc/class-ppblock-shortcode.php';
 	require_once PPBLOCK_DIR_PATH . 'inc/class-ppblock-admin.php';
 
+	/**
+	 * Keeps the translations that a site made for version 2.0.3, whose text domain was "popular-products". Used
+	 * only for a text without a translation in the current text domain.
+	 *
+	 * @param string $translation Translated text.
+	 * @param string $text        Original text.
+	 * @return string
+	 */
+	function ppblock_old_translation( $translation, $text ) {
+		return $translation === $text ? get_translations_for_domain( 'popular-products' )->translate( $text ) : $translation;
+	}
+
+	add_filter( 'gettext_popular-products-block', 'ppblock_old_translation', 10, 2 );
+
 	new PPBlock_Settings();
 	new PPBlock_Cleanup();
 	new PPBlock_Block();

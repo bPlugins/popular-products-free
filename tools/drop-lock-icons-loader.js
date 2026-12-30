@@ -10,19 +10,21 @@ const { sep } = require('path');
 
 // The dashboard icons. Nothing in the bundle imports them.
 const ADMIN_ICONS = ['crownIcon', 'upgradeProIcon', 'keyIcon'];
+// Only named by the default trust rows of bpl-tools' Pricing page, which src/admin/utils/data.js replaces.
+const EMPTY_ADMIN_ICONS = ['lockIcon'];
 // The editor icons. The bpl-tools Notice (not used here either) imports the crown, so its name stays, empty.
 const EDITOR_ICONS = ['crownIcon'];
 
 module.exports = function dropLockIconsLoader(source) {
 	const isAdmin = this.resourcePath.split(sep).join('/').endsWith('/Admin/utils/icons.js');
 
-	return (isAdmin ? ADMIN_ICONS : EDITOR_ICONS).reduce((code, name) => {
+	return (isAdmin ? [...ADMIN_ICONS, ...EMPTY_ADMIN_ICONS] : EDITOR_ICONS).reduce((code, name) => {
 		const icon = new RegExp(`export const ${name} = <svg[\\s\\S]*?</svg>;?`);
 
 		if (!icon.test(code)) {
 			throw new Error(`drop-lock-icons-loader: "${name}" not found in ${this.resourcePath}. Check the bpl-tools icons.`);
 		}
 
-		return code.replace(icon, isAdmin ? '' : `export const ${name} = null;`);
+		return code.replace(icon, ADMIN_ICONS.includes(name) && isAdmin ? '' : `export const ${name} = null;`);
 	}, source);
 };

@@ -217,8 +217,9 @@ class PPBlock_CSS {
 	}
 
 	/**
-	 * Value of box-shadow for a list of shadows, as the Shadow control saves them. A single shadow
-	 * (the format of older blocks) works too.
+	 * Value of box-shadow for the shadows of the Shadow control, saved as { list: [...] }. A single shadow (the
+	 * format of older blocks) works too. Version 2.0.3 saved a bare list but never showed it, so a bare list
+	 * still shows no shadow: the look of an existing page does not change.
 	 *
 	 * @param mixed $shadows Saved shadows.
 	 * @return string
@@ -226,11 +227,13 @@ class PPBlock_CSS {
 	private static function shadows( $shadows ) {
 		$shadows = self::arr( $shadows );
 
-		if ( ! isset( $shadows[0] ) ) {
-			return self::shadow( $shadows );
+		if ( isset( $shadows[0] ) ) {
+			return 'none';
 		}
 
-		return implode( ', ', array_map( [ __CLASS__, 'shadow' ], $shadows ) );
+		$list = self::arr( $shadows['list'] ?? [] );
+
+		return $list ? implode( ', ', array_map( [ __CLASS__, 'shadow' ], $list ) ) : self::shadow( $shadows );
 	}
 
 	/**

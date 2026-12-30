@@ -98,7 +98,7 @@
 
 							<BorderControl label={__('Border:', 'popular-products-block')} value={productBorder} onChange={val => setAttributes({ productBorder: val })} />
 
-							<ShadowControl label={__('Shadow:', 'popular-products-block')} value={Array.isArray(productShadow) ? productShadow : [productShadow].filter(shadow => shadow && Object.keys(shadow).length)} onChange={val => setAttributes({ productShadow: val })} />
+							<ShadowControl label={__('Shadow:', 'popular-products-block')} value={productShadow?.list || [productShadow].filter(shadow => shadow && Object.keys(shadow).length)} onChange={val => setAttributes({ productShadow: val?.length ? { list: val } : {} })} />
 						</PanelBody>
 
 

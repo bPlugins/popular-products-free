@@ -804,7 +804,7 @@ msgid "Create a Popular Products Block"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Go to <strong>Popular Products -> Add New</strong> in your admin menu."
+msgid "Go to <strong>Popular Products -> ShortCodes -> Add New</strong> in your admin menu."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -840,7 +840,7 @@ msgid "Elementor"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Go to <strong>Popular Products -> Add New</strong> to build and publish a block, then copy its shortcode."
+msgid "Go to <strong>Popular Products -> ShortCodes -> Add New</strong> to build and publish a block, then copy its shortcode."
 msgstr ""
 
 #: build/admin-dashboard.js:1

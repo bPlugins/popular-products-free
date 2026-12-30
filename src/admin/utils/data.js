@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
+import { chatIcon, checkCircleIcon, moneyBackIcon, refreshIcon } from '../../../../bpl-tools/Admin/utils/icons';
 import pluginIcon from '../images/icon-128x128.png';
 import pluginThumbnail from '../images/icon.svg';
 
@@ -80,7 +81,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 					{
 						num: 1,
 						title: __('Create a Popular Products Block', 'popular-products-block'),
-						body: __('Go to <strong>Popular Products -> Add New</strong> in your admin menu.', 'popular-products-block'),
+						body: __('Go to <strong>Popular Products -> ShortCodes -> Add New</strong> in your admin menu.', 'popular-products-block'),
 						link: { url: `${adminUrl}post-new.php?post_type=wppb`, label: __('Add New', 'popular-products-block') },
 					},
 					{
@@ -108,7 +109,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 					{
 						num: 1,
 						title: __('Create a Popular Products Block', 'popular-products-block'),
-						body: __('Go to <strong>Popular Products -> Add New</strong> to build and publish a block, then copy its shortcode.', 'popular-products-block'),
+						body: __('Go to <strong>Popular Products -> ShortCodes -> Add New</strong> to build and publish a block, then copy its shortcode.', 'popular-products-block'),
 						link: { url: `${adminUrl}post-new.php?post_type=wppb`, label: __('Add New', 'popular-products-block') },
 					},
 					{
@@ -207,7 +208,16 @@ export const demoInfo = {
 	]
 };
 
+// The same four rows as the bpl-tools default, with a check mark instead of a padlock: this plugin locks nothing.
+const trustBadges = [
+	{ title: __('14 days money back', 'popular-products-block'), body: __('Risk-free purchase', 'popular-products-block'), icon: moneyBackIcon },
+	{ title: __('Lifetime updates', 'popular-products-block'), body: __('On every plan', 'popular-products-block'), icon: refreshIcon },
+	{ title: __('Priority support', 'popular-products-block'), body: __('Get help when you need it', 'popular-products-block'), icon: chatIcon },
+	{ title: __('Secure checkout', 'popular-products-block'), body: __('Powered by Freemius', 'popular-products-block'), icon: checkCircleIcon }
+];
+
 export const pricingInfo = {
+	trustBadges,
 	pluginId: 23435,
 	planId: 39275,
 	licenses: [1, 3, null],

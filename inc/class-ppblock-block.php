@@ -88,7 +88,7 @@ class PPBlock_Block {
 
 		$block_id = preg_replace( '/[^A-Za-z0-9_-]/', '', is_string( $attributes['cId'] ?? '' ) ? $attributes['cId'] ?? '' : '' );
 		$id       = 'wppPopularProducts-' . $block_id;
-		$classes  = 'wp-block-wpp-popular-products ' . $this->text( $attributes, 'className' ) . ' align' . $this->align( $attributes );
+		$classes  = 'wp-block-wpp-popular-products ' . $this->class_name( $attributes ) . ' align' . $this->align( $attributes );
 		$columns  = is_array( $attributes['columns'] ?? null ) ? $attributes['columns'] : [];
 		?>
 		<div class="<?php echo esc_attr( $classes ); ?>" id="<?php echo esc_attr( $id ); ?>">
@@ -291,6 +291,28 @@ class PPBlock_Block {
 		$align = preg_split( '/\s/', $this->text( $attributes, 'align' ), 2 )[0];
 
 		return in_array( $align, self::ALIGNMENTS, true ) ? $align : '';
+	}
+
+	/**
+	 * Additional CSS classes of the block, as typed, without shortcodes: WordPress would run them inside the
+	 * class attribute.
+	 *
+	 * Not sanitize_html_class(): it removes characters that real class names use, such as the ":", "/" and "["
+	 * of "md:w-1/2" and "w-[10px]". esc_attr() makes every name safe to print.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return string
+	 */
+	private function class_name( $attributes ) {
+		$classes = $this->text( $attributes, 'className' );
+
+		// Again until nothing changes: removing one shortcode can put the parts of another one together.
+		do {
+			$before  = $classes;
+			$classes = strip_shortcodes( $before );
+		} while ( $classes !== $before );
+
+		return $classes;
 	}
 
 	/**

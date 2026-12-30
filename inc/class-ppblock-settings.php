@@ -13,8 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Stores the plugin settings (option ppblock_settings), saves the dashboard switch and asks administrators of
  * sites that already use a Google font for permission.
  *
- * Nothing is requested from Google before an administrator agrees (WordPress.org guideline 7), so the setting
- * is off on a new site and on an updated one.
+ * The setting is off on a new site. A site whose blocks already used a Google font before the update keeps it.
  */
 class PPBlock_Settings {
 
@@ -34,7 +33,8 @@ class PPBlock_Settings {
 	 * Hooks.
 	 */
 	public function __construct() {
-		add_action( 'admin_init', [ $this, 'maybe_ask_about_google_fonts' ] );
+		// Before PPBlock_Block::register(), which passes the setting to the editor.
+		add_action( 'init', [ $this, 'keep_google_fonts' ], 5 );
 		add_action( 'wp_ajax_ppblock_save_google_fonts', [ $this, 'save_google_fonts' ] );
 		add_action( 'admin_notices', [ $this, 'google_fonts_notice' ] );
 		add_action( 'admin_post_' . self::ANSWER, [ $this, 'save_answer' ] );
@@ -81,17 +81,18 @@ class PPBlock_Settings {
 	}
 
 	/**
-	 * Looks once, in wp-admin, whether a saved block uses a Google font. Then google_fonts_notice() asks for
-	 * permission. Until the answer, the fonts stay off.
+	 * Looks once, on the first request after the installation or the update, whether a saved block already uses a
+	 * Google font. Then the fonts stay on, as in version 2.0.3; on every other site they are off. An administrator
+	 * can change it under Settings.
 	 *
 	 * @return void
 	 */
-	public function maybe_ask_about_google_fonts() {
-		if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || false !== get_option( self::OPTION, false ) ) {
+	public function keep_google_fonts() {
+		if ( false !== get_option( self::OPTION, false ) ) {
 			return;
 		}
 
-		self::update_options( [ 'google_fonts_ask' => $this->site_uses_google_font() ] );
+		self::update_options( [ 'google_fonts' => $this->site_uses_google_font() ] );
 	}
 
 	/**
