@@ -28,7 +28,7 @@ module.exports = {
 	resolve: {
 		...defaultConfig.resolve,
 		// bpl-tools (../bpl-tools, outside this folder) resolves its packages from this plugin's node_modules first,
-		// so package-lock.json fixes their versions (immer, select-pure) and every build is the same.
+		// so package-lock.json fixes their versions (immer) and every build is the same.
 		modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
 		alias: {
 			...defaultConfig.resolve?.alias,
@@ -89,9 +89,11 @@ module.exports = {
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),
-		// Parts of bpl-tools this block never renders: the Ace code editor and the icon library.
+		// Parts of bpl-tools this block never renders: the Ace code editor, the icon library and
+		// SelectPureControl (src/Components/Backend/Settings/CategorySelect.js is used instead).
 		new webpack.NormalModuleReplacementPlugin(/[\\/]CustomCodeEditor[\\/]CustomCodeEditor(\.js)?$/, tool('empty-component.js')),
 		new webpack.NormalModuleReplacementPlugin(/[\\/]IconLibrary[\\/]IconLibrary(\.js)?$/, tool('empty-component.js')),
+		new webpack.NormalModuleReplacementPlugin(/[\\/]SelectPureControl[\\/]SelectPureControl(\.js)?$/, tool('empty-component.js')),
 		// ABSPATH guard in every generated *.asset.php.
 		new AssetPhpGuardPlugin(),
 		// bpl-tools' global editor rules scoped to this block; unused rules dropped.

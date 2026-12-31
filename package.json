@@ -20,8 +20,7 @@
   "devDependencies": {
     "@wordpress/scripts": "^27.9.0",
     "eslint-webpack-plugin": "^4.2.0",
-    "immer": "^11.2.26",
-    "select-pure": "^0.6.3"
+    "immer": "^11.2.26"
   },
   "dependencies": {
     "react-router-dom": "^7.18.8"

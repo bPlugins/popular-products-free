@@ -4,13 +4,14 @@
 	import { PanelBody, PanelRow, TabPanel, ToggleControl, RangeControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
 	// Settings Components
-	import { Label, Background, ColorControl, Device, ColorsControl, HelpPanel, SelectPureControl, ShadowControl, Typography, BBlocksAds } from '../../../../../bpl-tools/Components';
+	import { Label, Background, ColorControl, Device, ColorsControl, HelpPanel, ShadowControl, Typography, BBlocksAds } from '../../../../../bpl-tools/Components';
 	import {tabController} from "../../../../../bpl-tools/utils/functions"
 	import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
 
 	import { addArrItem, removeArrItem, filterSelected } from '../../../utils/functions';
 	import { generalStyleTabs } from '../../../utils/options';
 	import { BorderControl } from '../../../../../bpl-tools/Components/Deprecated';
+	import CategorySelect from './CategorySelect';
 
 	const Settings = ({ attributes, setAttributes, allCategories }) => {
 		const { productsPerPage, stockStatus, selectedCategories, columns, columnGap, rowGap, isImage, isTitle, isRating, isPrice, isAddToCartBtn, textAlign, productBG, productBorder, productShadow, titleTypo, titleColor, ratingColor, priceTypo, priceColor, addToCartTypo, addToCartColors, onSaleColors } = attributes;
@@ -53,7 +54,7 @@
 
 							<h3>{__('Filter by Category', 'popular-products-block')}</h3>
 							<Label className='mb5'>{__('Select Categories:', 'popular-products-block')}</Label>
-							<SelectPureControl
+							<CategorySelect
 								value={filterSelected(allCategories, selectedCategories)?.map(cat => cat)}
 								onChange={val => setAttributes({ selectedCategories: val.map(cat => cat) })}
 								options={allCategories?.map(cat => ({ label: `${cat.name} (${cat.count})`, value: cat.slug }))}
