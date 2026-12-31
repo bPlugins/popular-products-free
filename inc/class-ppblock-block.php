@@ -217,7 +217,10 @@ class PPBlock_Block {
 			<div class="wppProductDetails ppblockProductDetails">
 				<?php if ( ! empty( $attributes['isTitle'] ) ) : ?>
 					<h3 class="productTitle ppblockTitle">
-						<a href="<?php echo esc_url( $link ); ?>"><?php echo wp_kses_post( $product->get_title() ); ?></a>
+						<?php // The spaces around the title are kept from 2.0.3: Safari can break a long title elsewhere without them. ?>
+						<a href="<?php echo esc_url( $link ); ?>">
+							<?php echo wp_kses_post( $product->get_title() ); ?>
+						</a>
 					</h3>
 				<?php endif; ?>
 

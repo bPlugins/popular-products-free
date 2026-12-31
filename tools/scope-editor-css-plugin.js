@@ -6,7 +6,7 @@
  * Components/style.scss brings rules with generic or global selectors. bpl-tools itself is not
  * changed (other products use it); the emitted index.css is rewritten instead:
  *
- * - `svg.bPlBlockIcon` (block icon colour) is dropped: this block's icon (src/utils/icons.js) has no such class.
+ * - `svg.bPlBlockIcon` (block icon colour) only for this block's icon (`.ppblockIcon`, src/utils/icons.js).
  * - `.edit-post-visual-editor .editor-styles-wrapper { max-width }` is dropped (it changed every post's canvas).
  * - `[data-align=full]` max-width only for this block's wrapper (`.wp-block-wpp-popular-products`).
  * - The `.gap*` / `.mt*` / `.mb*` / `.ml*` / `.mr*` utilities and `.components-button.has-icon .dashicon`
@@ -25,6 +25,7 @@
 const postcss = require('postcss');
 
 const BLOCK_WRAPPER = '.wp-block-wpp-popular-products';
+const BLOCK_ICON = '.ppblockIcon';
 const INSIDE = ':where(.bPlTabPanel,.bPlDropdownPopover)';
 const UTILITY = /^\.(gap|mt|mb|ml|mr)\d+$/;
 
@@ -41,7 +42,7 @@ const isUnused = (sel, js) => {
 const editorSelector = (js) => (sel) => {
 	const s = sel.trim();
 	if (isUnused(s, js)) return null;
-	if (/svg\.bPlBlockIcon$/.test(s)) return null;
+	if (/svg\.bPlBlockIcon$/.test(s)) return `${s}${BLOCK_ICON}`;
 	if (s === '.edit-post-visual-editor .editor-styles-wrapper') return null;
 	if (s === '.block-editor-block-list__block[data-align=full]' || s === '.wp-block[data-align=full]') return `${BLOCK_WRAPPER}[data-align=full]`;
 	if (UTILITY.test(s) || s === '.components-button.has-icon .dashicon') return `${INSIDE} ${s}`;
