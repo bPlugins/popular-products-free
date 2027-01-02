@@ -11,7 +11,7 @@ import Settings from "./Settings/Settings";
 import ClipBoard from "./Settings/ClipBoard";
 
 /**
- * Remove empty / default-ish values to reduce payload size.
+ * Remove missing values and empty lists to reduce payload size.
  * Optional but recommended to avoid huge POST payloads.
  */
 const pruneEmpty = (value) => {
@@ -20,8 +20,8 @@ const pruneEmpty = (value) => {
   // Keep booleans/numbers
   if (typeof value === "boolean" || typeof value === "number") return value;
 
-  // Remove empty strings
-  if (typeof value === "string") return value.trim() === "" ? undefined : value;
+  // Keep strings, also an empty one: a cleared colour must look the same here as on the page
+  if (typeof value === "string") return value;
 
   // Arrays
   if (Array.isArray(value)) {
@@ -163,7 +163,9 @@ export default withSelect((select) => {
   const CPTType = editor?.getCurrentPostType?.();
   const currentPostId = editor?.getCurrentPostId?.();
   return {
+    // "view": the default "edit" is refused for users who may not manage the product categories.
     allCategories: select("core").getEntityRecords("taxonomy", "product_cat", {
+      context: "view",
       per_page: -1,
     }),
     CPTType,

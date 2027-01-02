@@ -18,6 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The SDK is no longer shipped, so both are left over after an update. `fs_lite_accounts` is shared by every
  * plugin that uses Freemius Lite: only this plugin's entries go; other plugins' entries and the shared
  * `users` section stay. Posts, blocks, shortcodes and settings are never touched.
+ *
+ * They also registered page addresses for the post type wppb. Those go when WordPress rebuilds its list of
+ * addresses, so that happens once here.
  */
 class PPBlock_Cleanup {
 
@@ -26,7 +29,7 @@ class PPBlock_Cleanup {
 	 */
 	const OPTION = 'ppblock_cleanup_version';
 
-	const VERSION = 1;
+	const VERSION = 2;
 
 	/**
 	 * Freemius Lite slug of this plugin (its key in fs_lite_accounts).
@@ -56,6 +59,7 @@ class PPBlock_Cleanup {
 
 		delete_option( self::SLUG . '-redirect' );
 		$this->remove_fs_lite_entries();
+		flush_rewrite_rules( false );
 
 		update_option( self::OPTION, self::VERSION );
 	}

@@ -159,39 +159,39 @@ export const welcomeInfo = (adminUrl = '') => ({
 		],
 	},
 
-	// Changelogs: each list item starts with <strong>Type:</strong> for badges
+	// Changelogs: each list item is [badge, text]; the badges are in Components/Changelog.js
 	changelogs: [
 		{
 			version: '2.0.4 - 26 December, 2026',
 			type: 'new',
 			list: [
-				'<strong>Security:</strong> Draft, private, hidden and password-protected products no longer appear in the block. Block style values are now validated.',
-				'<strong>New:</strong> "Load Google Fonts" setting, off by default. The plugin asks before it loads a Google font.',
-				'<strong>Fixed:</strong> Fatal error on pages with the block when WooCommerce is not active.',
-				'<strong>Update:</strong> Core blocks can be added to a ShortCode.',
-				'<strong>Update:</strong> The dashboard no longer loads prices, fonts or demos from other sites.',
-				'<strong>Remove:</strong> Freemius opt-in, promotional banner, Black Friday deal page and Our Plugins page.'
+				['security', __('Draft, private, hidden and password-protected products no longer appear in the block. Block style values are now validated.', 'popular-products-block')],
+				['new', __('"Load Google Fonts" setting, off on new sites. It stays on where a block already used one.', 'popular-products-block')],
+				['fix', __('Fatal error on pages with the block when WooCommerce is not active.', 'popular-products-block')],
+				['update', __('Core blocks can be added to a ShortCode.', 'popular-products-block')],
+				['update', __('The dashboard no longer loads prices, fonts or demos from other sites.', 'popular-products-block')],
+				['remove', __('Freemius opt-in, promotional banner, Black Friday deal page and Our Plugins page.', 'popular-products-block')]
 			]
 		},
 		{
 			version: '2.0.3 - 02 December, 2026',
 			type: 'new',
-			list: ['<strong>New:</strong> Added a Black Friday deal page.']
+			list: [['new', __('Added a Black Friday deal page.', 'popular-products-block')]]
 		},
 		{
 			version: '2.0.2',
 			type: 'update',
-			list: ['<strong>Update:</strong> Added Black Friday & Cyber Monday (BFCM) promotional banner.']
+			list: [['update', __('Added Black Friday & Cyber Monday (BFCM) promotional banner.', 'popular-products-block')]]
 		},
 		{
 			version: '2.0.1 - 08 July, 2026',
 			type: 'update',
-			list: ['<strong>Update:</strong> Added a modern and intuitive dashboard layout.']
+			list: [['update', __('Added a modern and intuitive dashboard layout.', 'popular-products-block')]]
 		},
 		{
 			version: '2.0.0 - 24 June, 2026',
 			type: 'fixed',
-			list: ['<strong>Fixed:</strong> CDN loading issue on page load.']
+			list: [['fix', __('CDN loading issue on page load.', 'popular-products-block')]]
 		}
 	],
 	changelogsLimit: 6,

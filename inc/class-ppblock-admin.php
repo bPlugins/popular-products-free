@@ -57,7 +57,9 @@ class PPBlock_Admin {
 		add_menu_page(
 			__( 'Popular Products - bPlugins', 'popular-products-block' ),
 			__( 'Popular Products', 'popular-products-block' ),
-			'manage_options',
+			// WordPress checks this capability for the ShortCodes list too, and Editors may use that list. The
+			// dashboard keeps its own check below.
+			current_user_can( 'manage_options' ) ? 'manage_options' : 'edit_pages',
 			self::SLUG,
 			[ $this, 'render_dashboard' ],
 			'dashicons-screenoptions',

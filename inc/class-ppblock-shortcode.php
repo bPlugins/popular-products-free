@@ -39,7 +39,7 @@ class PPBlock_Shortcode {
 		register_post_type(
 			self::POST_TYPE,
 			[
-				'labels'              => [
+				'labels'                => [
 					'name'          => __( 'ShortCodes', 'popular-products-block' ),
 					'singular_name' => __( 'ShortCode', 'popular-products-block' ),
 					'add_new'       => __( 'Add New', 'popular-products-block' ),
@@ -50,17 +50,21 @@ class PPBlock_Shortcode {
 					'search_items'  => __( 'Search ShortCodes', 'popular-products-block' ),
 					'not_found'     => __( 'No ShortCodes found.', 'popular-products-block' ),
 				],
-				'public'              => false,
-				'show_ui'             => true,
-				'show_in_rest'        => true,
-				'publicly_queryable'  => false,
-				'exclude_from_search' => true,
-				'has_archive'         => false,
-				'hierarchical'        => false,
-				'show_in_menu'        => PPBlock_Admin::SLUG,
-				'capability_type'     => 'page',
-				'supports'            => [ 'title', 'editor' ],
-				'template'            => [ [ PPBlock_Block::NAME ] ],
+				'public'                => false,
+				'show_ui'               => true,
+				'show_in_rest'          => true,
+				'rest_controller_class' => PPBlock_REST_Controller::class,
+				'publicly_queryable'    => false,
+				'exclude_from_search'   => true,
+				'has_archive'           => false,
+				// No page addresses: with them, a page named "wppb" loses its child pages.
+				'rewrite'               => false,
+				'query_var'             => false,
+				'hierarchical'          => false,
+				'show_in_menu'          => PPBlock_Admin::SLUG,
+				'capability_type'       => 'page',
+				'supports'              => [ 'title', 'editor' ],
+				'template'              => [ [ PPBlock_Block::NAME ] ],
 			]
 		);
 	}

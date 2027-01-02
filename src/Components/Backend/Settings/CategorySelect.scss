@@ -110,10 +110,17 @@ $primaryColor400: #5495f8;
 		}
 	}
 
+	.ppblockCategoryEmpty {
+		margin: 0;
+		padding: 10px;
+	}
+
 	.ppblockCategoryOption {
 		line-height: 24px;
-		height: 44px;
-		padding: 10px;
+		// A one-line name stays 44px high, border included; a long name makes its row higher.
+		min-height: 44px;
+		box-sizing: border-box;
+		padding: 10px 10px 9px;
 		border-bottom: 1px solid $primaryColor;
 		cursor: pointer;
 

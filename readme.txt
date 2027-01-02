@@ -111,7 +111,7 @@ You can use unlimited times as you want.
 
 = Does the plugin load Google Fonts? =
 
-Only after an administrator turns on "Load Google Fonts" (Popular Products > Help And Demo > Settings). It is off by default. If your blocks already use a Google font, the plugin asks you once, and shows a standard font until you agree.
+On a new site, only after an administrator turns on "Load Google Fonts" (Popular Products > Help And Demo > Settings). If one of your blocks already used a Google font when you updated from version 2.0.3 or older, the setting is on, so your pages keep their fonts. An administrator can turn it off there at any time.
 
 = Where can I get support? =
 
@@ -130,7 +130,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 2.0.4 - 26 December, 2026 =
 * Security: Draft, private, hidden and password-protected products no longer appear in the block. Block style values are now validated.
-* New: "Load Google Fonts" setting, off by default. If your blocks use a Google font, the plugin asks an administrator before loading it, and shows a standard font until then.
+* Security: ShortCodes can no longer be read through the REST API without an account that may edit them.
+* New: "Load Google Fonts" setting. It is off on new sites. On sites where a block already used a Google font it stays on, and an administrator can turn it off.
+* Fixed: Editors, Authors and Contributors can choose product categories, and Editors can open the list of ShortCodes.
+* Fixed: Colors that use light-dark() are accepted.
 * Fixed: Fatal error on pages with the block when WooCommerce is not active.
 * Updated: Core blocks can be added to a ShortCode.
 * Updated: The dashboard no longer loads prices, fonts or demos from other sites. Demos open in a new tab.
@@ -160,7 +163,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 The plugin connects to other services only in the cases described here.
 
 = Google Fonts =
-Used only when an administrator turns on "Load Google Fonts" (off by default). Then, on pages that show a block with a Google font chosen in its Typography, and in the block editor, the browser of the visitor or editor requests that font from fonts.googleapis.com and fonts.gstatic.com. This sends the IP address, browser details and the font name to Google.
+Used only when "Load Google Fonts" is on. It is off on new sites until an administrator turns it on. It is on after an update from version 2.0.3 or older when a block already used a Google font, and an administrator can turn it off. When it is on, on pages that show a block with a Google font chosen in its Typography, and in the block editor, the browser of the visitor or editor requests that font from fonts.googleapis.com and fonts.gstatic.com. This sends the IP address, browser details and the font name to Google.
 Terms: https://developers.google.com/terms - Privacy: https://policies.google.com/privacy
 
 = Freemius checkout =

@@ -291,7 +291,7 @@ class PPBlock_CSS {
 	private static function color( $value, $fallback = '' ) {
 		$value = self::safe( $value );
 
-		return preg_match( '/^(?:#[0-9a-f]{3,8}|[a-z]+|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|var)\(.+\))$/Dis', $value ) ? $value : $fallback;
+		return preg_match( '/^(?:#[0-9a-f]{3,8}|[a-z]+|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var)\(.+\))$/Dis', $value ) ? $value : $fallback;
 	}
 
 	/**

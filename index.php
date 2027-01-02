@@ -55,6 +55,7 @@ if ( ! $ppblock_pro_active && ! defined( 'PPBLOCK_VERSION' ) ) {
 	require_once PPBLOCK_DIR_PATH . 'inc/class-ppblock-cleanup.php';
 	require_once PPBLOCK_DIR_PATH . 'inc/class-ppblock-css.php';
 	require_once PPBLOCK_DIR_PATH . 'inc/class-ppblock-block.php';
+	require_once PPBLOCK_DIR_PATH . 'inc/class-ppblock-rest-controller.php';
 	require_once PPBLOCK_DIR_PATH . 'inc/class-ppblock-shortcode.php';
 	require_once PPBLOCK_DIR_PATH . 'inc/class-ppblock-admin.php';
 

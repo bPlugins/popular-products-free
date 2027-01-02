@@ -1,37 +1,37 @@
-# Copyright (C) 2026 bPlugins
+# Copyright (C) 2027 bPlugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T02:01:20+00:00\n"
 "Project-Id-Version: Popular Products Block 2.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/popular-products-block/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2027-01-02T04:57:28+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: popular-products-block\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: index.php:3
+#: index.php
 #: build/admin-dashboard.js:1
 msgid "Popular Products Block"
 msgstr ""
 
 #. Description of the plugin
-#: index.php:4
+#: index.php
 msgid "Show your best-selling WooCommerce products in a block or with a shortcode."
 msgstr ""
 
 #. Author of the plugin
-#: index.php:9
+#: index.php
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: index.php:10
+#: index.php
 msgid "https://bplugins.com"
 msgstr ""
 
@@ -44,8 +44,8 @@ msgstr ""
 msgid "Popular Products"
 msgstr ""
 
-#: inc/class-ppblock-admin.php:69
-#: inc/class-ppblock-admin.php:70
+#: inc/class-ppblock-admin.php:71
+#: inc/class-ppblock-admin.php:72
 msgid "Help And Demo"
 msgstr ""
 
@@ -65,6 +65,12 @@ msgstr ""
 msgid "Product on sale"
 msgstr ""
 
+#: inc/class-ppblock-rest-controller.php:54
+#: inc/class-ppblock-settings.php:194
+#: inc/class-ppblock-settings.php:217
+msgid "You do not have permission to perform this action."
+msgstr ""
+
 #: inc/class-ppblock-settings.php:170
 msgid "Some of your Popular Products blocks use a Google font. Load Google Fonts?"
 msgstr ""
@@ -82,11 +88,6 @@ msgstr ""
 msgid "Keep them off"
 msgstr ""
 
-#: inc/class-ppblock-settings.php:194
-#: inc/class-ppblock-settings.php:217
-msgid "You do not have permission to perform this action."
-msgstr ""
-
 #: inc/class-ppblock-settings.php:233
 msgid "Google Fonts are on. Fonts chosen in a block now load from Google."
 msgstr ""
@@ -100,8 +101,8 @@ msgid "ShortCodes"
 msgstr ""
 
 #: inc/class-ppblock-shortcode.php:44
-#: inc/class-ppblock-shortcode.php:142
-#: inc/class-ppblock-shortcode.php:163
+#: inc/class-ppblock-shortcode.php:146
+#: inc/class-ppblock-shortcode.php:167
 msgid "ShortCode"
 msgstr ""
 
@@ -134,17 +135,17 @@ msgstr ""
 msgid "No ShortCodes found."
 msgstr ""
 
-#: inc/class-ppblock-shortcode.php:143
+#: inc/class-ppblock-shortcode.php:147
 msgid "Date"
 msgstr ""
 
-#: inc/class-ppblock-shortcode.php:164
+#: inc/class-ppblock-shortcode.php:168
 #: build/admin-post.js:1
 #: build/index.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: index.php:94
+#: index.php:95
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -210,6 +211,28 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "New"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Update"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/index.js:1
+msgid "Fixed"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Security"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -904,6 +927,46 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/admin-dashboard.js:1
+msgid "Draft, private, hidden and password-protected products no longer appear in the block. Block style values are now validated."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "\"Load Google Fonts\" setting, off on new sites. It stays on where a block already used one."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fatal error on pages with the block when WooCommerce is not active."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Core blocks can be added to a ShortCode."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The dashboard no longer loads prices, fonts or demos from other sites."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Freemius opt-in, promotional banner, Black Friday deal page and Our Plugins page."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added a Black Friday deal page."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added Black Friday & Cyber Monday (BFCM) promotional banner."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added a modern and intuitive dashboard layout."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "CDN loading issue on page load."
+msgstr ""
+
+#: build/admin-dashboard.js:1
 msgid "View More Changelogs"
 msgstr ""
 
@@ -913,6 +976,10 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Upgrade to Pro and get the Pro features and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
 #: build/admin-post.js:1
@@ -974,10 +1041,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Scroll"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fixed"
 msgstr ""
 
 #: build/index.js:1
@@ -1277,6 +1340,18 @@ msgid "Background Color:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Desktop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tablet"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mobile"
+msgstr ""
+
+#: build/index.js:1
 msgid "Help"
 msgstr ""
 
@@ -1327,10 +1402,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Shadow Inset?"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove"
 msgstr ""
 
 #: build/index.js:1
@@ -1488,6 +1559,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Search categories"
+msgstr ""
+
+#: build/index.js:1
+msgid "No categories found."
 msgstr ""
 
 #: build/index.js:1

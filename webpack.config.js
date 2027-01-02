@@ -70,6 +70,13 @@ module.exports = {
 				enforce: 'pre',
 				use: [tool('safe-step-body-loader.js')]
 			},
+			// The names of the device buttons can be translated.
+			{
+				test: /[\\/]Components[\\/]Device[\\/]Device\.js$/,
+				include: bplTools,
+				enforce: 'pre',
+				use: [tool('translate-device-labels-loader.js')]
+			},
 			// An unused method that would request an address.
 			{
 				test: /[\\/]bpl-tools[\\/]utils[\\/]common\.js$/,

@@ -163,6 +163,8 @@ const CategorySelect = ({ value, onChange, options }) => {
 					>{item.label}</div>;
 				})}
 			</div>
+
+			{options && !visible.length && <p className='ppblockCategoryEmpty' role='status'>{__('No categories found.', 'popular-products-block')}</p>}
 		</div>}
 	</div>;
 };
